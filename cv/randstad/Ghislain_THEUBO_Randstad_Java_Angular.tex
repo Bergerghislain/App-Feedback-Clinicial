@@ -1,0 +1,139 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur Java / Angular --- Spring Boot, API REST, tests}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (informatique et mathématiques appliquées, Bac+5).
+Mon socle de production est \stack{Java 17 / Spring Boot}. Chez Dassault Systèmes, j'ai réécrit un module de 3DSwym : Spring MVC, Spring Data JPA, Hibernate, \stack{TDD}, JUnit, environ 85\,\% de couverture, environ 35\,\% de gain sur les chemins critiques.
+À Gustave Roussy, j'ai exposé le métier derrière des \stack{API REST} et une interface \stack{React / TypeScript} branchée sur \stack{PostgreSQL}, avec authentification, rôles et tests. Le même contrat d'API sert une console \stack{Angular} en projet personnel.
+Je livre en agile : besoin, critères d'acceptation, revue de code, chaîne d'intégration, Docker.
+Je cherche un CDI de développeur Java / Angular à Paris, dominante back, sur un produit qui part en production.
+
+\section{Compétences}
+\small
+\textbf{Java :} Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, API REST, microservices, JUnit, Mockito (prise en main), Maven.\\[1pt]
+\textbf{Front :} Angular, TypeScript, JavaScript, formulaires, appels REST, composants réutilisables. React en complément.\\[1pt]
+\textbf{Données et delivery :} PostgreSQL, SQL, Oracle (lecture de schéma), Git, GitLab, GitHub Actions, Docker, CI/CD, revues de code, Scrum.\\[1pt]
+\textbf{Autres langages déjà livrés :} Python, FastAPI, C\# / .NET. Linux.\\[1pt]
+\textbf{Méthode :} clean code, TDD, MoSCoW, explication du choix technique au métier.
+
+\section{Expérience}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, Spring Boot, TDD}{Vélizy}
+\begin{itemize}
+  \item Réécriture complète du module Survey : analyse de l'existant, nouveau modèle, conception, développement, livraison d'un remplaçant maintenable aux équipes 3DSwym.
+  \item \stack{Java 17 / Spring Boot}, architecture MVC, Spring Data JPA, Hibernate. Découpage par responsabilités, patterns de conception, \stack{TDD} et JUnit.
+  \item Environ 85\,\% de couverture et environ 35\,\% de gain sur les chemins critiques, mesurés. Revues de code, \stack{Git}, \stack{CI/CD}, cérémonies agiles, priorisation MoSCoW avec les champions produit.
+  \item Livrable de reprise : fonctionnalités cœur, modèle documenté, suite de tests, historique Git propre.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- API REST, React, PostgreSQL}{Paris / Saclay}
+\begin{itemize}
+  \item Back de données cliniques en \stack{Python / FastAPI} et \stack{PostgreSQL}, consommé par une interface \stack{React / TypeScript} : formulaires, listes, appels REST, affichage des statuts.
+  \item JWT, contrôle d'accès par rôles, validation des entrées, journalisation. Lectures SQL critiques environ 30\,\% plus rapides.
+  \item Tests automatisés, \stack{Docker}, pipeline \stack{GitHub Actions}. Besoin clinicien traduit en user stories et critères d'acceptation. Livraisons incrémentales, pas un démonstrateur abandonné.
+\end{itemize}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- APIs, revues, production}{Paris}
+\begin{itemize}
+  \item APIs de plateforme en \stack{C\# / .NET}, Azure Cosmos DB et Service Bus, Terraform. Même discipline que sur un back Java : contrat d'API, revue, livraison incrémentale, dette corrigée quand elle gêne le run.
+\end{itemize}
+
+\cvrole{CAMTEL --- centre régional, Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- API REST, microservices}{Yaoundé}
+\begin{itemize}
+  \item Équipe de quatre : \stack{Python / Django}, API REST, microservices, Docker, Kubernetes. Environ 20\,\% de baisse des coûts de maintenance, mesurée avec l'exploitation.
+\end{itemize}
+
+\cvrole{LIG --- Grenoble}{Février 2025 -- mars 2025}
+{Stage --- scripts, Linux}{Grenoble}
+\begin{itemize}
+  \item Migration de VM OpenStack sur Grid'5000. Essais rejouables.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll}{Mai 2024 -- août 2024}
+{Stagiaire --- C, Python, tests terrain}{Montbonnot}
+\begin{itemize}
+  \item Modules C / FreeRTOS et Python. Latence réduite d'environ 40\,\%, essais au contact de l'utilisateur, code open source.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Console Angular sur une API métier}{Projet personnel}
+{\stack{Angular, TypeScript, API REST, PostgreSQL}}{Portfolio}
+\begin{itemize}
+  \item Écran d'administration en \stack{Angular} et \stack{TypeScript} : formulaires réactifs, services HTTP, affichage des résultats d'une API REST, gestion des erreurs et des états de chargement. Le back reste une API testée, le front ne contient pas la règle métier.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique. Java, bases de données, génie logiciel. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Test-Driven Development (LinkedIn, 2025). Programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}

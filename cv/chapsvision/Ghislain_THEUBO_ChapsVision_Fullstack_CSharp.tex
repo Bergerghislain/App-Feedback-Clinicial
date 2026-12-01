@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur fullstack --- C\# / .NET, React, TypeScript}\\[3pt]
+  {\small Paris $\cdot$ mobilité Lille et Nancy $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (Bac+5). Plus de deux ans de développement logiciel, stages de fin d'études compris, dont une expérience de production en \stack{C\# / .NET}.
+Chez Shift Technology, j'ai livré des services de plateforme : APIs, revues de code, logs, correction de dette, comportement réel en production.
+À Gustave Roussy, j'ai construit le pendant fullstack : interface \stack{React / TypeScript}, API, \stack{PostgreSQL}, pistes d'audit sur des données sensibles.
+Chez Dassault Systèmes, j'ai tenu une exigence de qualité sur un module réécrit en \stack{Java / Spring Boot} : TDD, environ 85\,\% de couverture, historique Git propre.
+Je cherche un CDI fullstack sur un produit à enjeu, à Lille ou Nancy, là où la lisibilité du code, l'observabilité et le métier comptent autant que la feature.
+
+\section{Compétences}
+\small
+\textbf{Backend :} C\#, .NET, ASP.NET Core, API REST, Java 17, Spring Boot, Python, FastAPI, PostgreSQL, SQL, MariaDB (prise en main du modèle relationnel).\\[1pt]
+\textbf{Frontend :} React, TypeScript, JavaScript, composants testés, parcours utilisateur sur données sensibles.\\[1pt]
+\textbf{Qualité et run :} tests unitaires et d'intégration (JUnit, pytest), revues de code, Git, CI/CD, Docker, logs structurés, traces, health checks, debugging.\\[1pt]
+\textbf{Contexte :} agile, recueil du besoin métier, documentation, données à accès contrôlé, humilité technique.\\[1pt]
+\textbf{Outils d'ingénierie :} Claude, Cursor, relecture du diff avant merge.
+
+\section{Expérience}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- C\# / .NET, APIs, fiabilité}{Paris}
+\begin{itemize}
+  \item Services consommés par les équipes produit : \stack{C\# / .NET}, APIs à fort trafic, \stack{Azure} Cosmos DB et Service Bus, configurations \stack{Terraform}.
+  \item Exigence de lisibilité : discussions de design, revues de code, livraison incrémentale, réduction de dette. Un service illisible ne se diagnostique pas à 18~h.
+  \item Observabilité du comportement réel : logs, correction ciblée, pas de correctif cosmétique. Collaboration quotidienne produit / engineering.
+  \item Claude et Cursor pour le plan et le brouillon de tests. Le merge n'a lieu que lorsque j'assume chaque ligne.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- React, API, traçabilité}{Paris / Saclay}
+\begin{itemize}
+  \item Fullstack sur une application de données cliniques : interface \stack{React / TypeScript}, services \stack{Python / FastAPI}, \stack{PostgreSQL}. JWT, rôles, validation, journalisation.
+  \item Traçabilité exigée par le métier : qui a vu quoi, quels exports, quelle version du raisonnement. Les écrans servent des cliniciens, pas une démo.
+  \item Tests automatisés, \stack{Docker}, \stack{GitHub Actions}, lectures SQL environ 30\,\% plus rapides. Documentation de passation pour une reprise sans l'auteur.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- qualité, tests, module produit}{Vélizy}
+\begin{itemize}
+  \item Réécriture du module Survey : modèle de données, conception, développement, suite de tests. \stack{Java 17 / Spring Boot}, JPA, Hibernate, \stack{TDD}, JUnit.
+  \item Environ 85\,\% de couverture et environ 35\,\% de gain sur les chemins critiques. Revues de code, \stack{Git}, \stack{CI/CD}, priorisation avec les champions produit.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- logiciel testé sur le comportement réel}{Montbonnot}
+\begin{itemize}
+  \item Modules \stack{C / FreeRTOS} et \stack{Python}. Latence réduite d'environ 40\,\%, arrêt sur obstacle, essais terrain, code open source.
+\end{itemize}
+
+\cvrole{LIG --- Grenoble}{Février 2025 -- mars 2025}
+{Stage --- scripts reproductibles}{Grenoble}
+\begin{itemize}
+  \item Migration de VM \stack{OpenStack} sur Grid'5000. Essais rejouables, mesure performance / disponibilité.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- API, conteneurs}{Yaoundé}
+\begin{itemize}
+  \item Équipe de quatre : \stack{Python / Django}, API REST, microservices, \stack{Docker}, Kubernetes. Environ 20\,\% de baisse des coûts de maintenance, mesurée avec l'exploitation.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Arcane --- application de saisie et d'export traçable}{2026}
+{\stack{Python, parcours verrouillé, CSV identifiés, chiffrement}}{Prototype}
+\begin{itemize}
+  \item Parcours en deux étapes, reprise de session, trois exports horodatés. Archive chiffrée. Le journal de ce qui a été noté fait partie du produit, pas d'un fichier oublié.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique et de mathématiques appliquées. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Test-Driven Development (LinkedIn, 2025). Programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Tutorat de mathématiques à l'Université Grenoble Alpes et préparation aux concours d'écoles d'ingénieurs. À l'aise pour expliquer un choix d'API à quelqu'un qui n'écrit pas C\#.
+
+\end{document}

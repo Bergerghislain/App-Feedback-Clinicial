@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur React / Next.js --- TypeScript, tests, industrialisation}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ hybride $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (Bac+5). Autorisé à travailler en France.
+Je livre des interfaces \stack{React / TypeScript} raccordées à des API, avec tests et chaîne d'intégration, pas seulement une maquette.
+À Gustave Roussy, l'application clinique couple une interface React et des services \stack{FastAPI}. Je monte le même découpage sous \stack{Next.js} (App Router, composants serveur et client, données chargées côté serveur quand la page le permet).
+Côté back, le module réécrit chez Dassault Systèmes est en \stack{Java 17 / Spring Boot}, testé, revu, intégré. Je sais tenir une revue et une CI sur les deux bords.
+Je cherche une mission ou un CDI à Paris sur React 19 et Next.js, en agile, avec une exigence de tests, de performance perçue et de code qu'une autre personne peut reprendre.
+
+\section{Compétences}
+\small
+\textbf{Front :} React, React 19 (hooks, composants), Next.js, App Router, TypeScript, JavaScript, HTML, CSS.\\[1pt]
+\textbf{Données d'interface :} API REST, états de chargement et d'erreur, formulaires, composants réutilisables.\\[1pt]
+\textbf{Industrialisation :} tests unitaires et d'intégration, Git, GitHub Actions, GitLab CI, Jenkins, Docker, revues de code, Scrum, Jira.\\[1pt]
+\textbf{Back :} Java 17, Spring Boot, Python, FastAPI, PostgreSQL, SQL.\\[1pt]
+\textbf{Qualité visible :} temps de réponse des écrans, pas de rendu bloquant inutile, accessibilité de base (focus, libellés, contrastes).
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- React, TypeScript, API}{Paris / Saclay}
+\begin{itemize}
+  \item Interface \stack{React / TypeScript} et API \stack{FastAPI} / \stack{PostgreSQL}. Formulaires, listes, rôles, messages d'erreur. Les cliniciens s'en servent.
+  \item Tests des parcours critiques, \stack{Docker}, pipeline CI. Lectures SQL environ 30\,\% plus rapides, ce qui se voit sur les écrans de liste.
+  \item Agile : user stories, critères d'acceptation, démo, correction. Documentation de reprise.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, Spring Boot, tests}{Vélizy}
+\begin{itemize}
+  \item Module Survey réécrit en \stack{Java 17 / Spring Boot}, Spring MVC, JPA, Hibernate. \stack{TDD}, JUnit, environ 85\,\% de couverture, environ 35\,\% de gain sur les chemins critiques.
+  \item Revues, \stack{Git}, \stack{CI/CD}, Scrum, priorisation avec le métier. Un front Next.js branché sur ce genre d'API tient si le contrat et les tests existent déjà. C'est ce que j'ai appris à laisser derrière moi.
+\end{itemize}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- APIs consommées par des interfaces}{Paris}
+\begin{itemize}
+  \item APIs \stack{C\# / .NET}, Azure, revues de code. Contrats stables pour ne pas casser les écrans. Claude et Cursor pour le brouillon, relecture avant merge.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- API REST, Docker}{Yaoundé}
+\begin{itemize}
+  \item Équipe de quatre : Python / Django, API REST, Docker, Kubernetes. Écrans d'exploitation sur l'API.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll}{Mai 2024 -- août 2024}
+{Stagiaire --- essais utilisateur}{Montbonnot}
+\begin{itemize}
+  \item Prototypes au contact de l'utilisateur, C et Python. Latence réduite d'environ 40\,\%. Une interface lente est un défaut, pas une préférence.
+\end{itemize}
+
+\cvrole{LIG --- Grenoble}{Février 2025 -- mars 2025}
+{Stage --- reproductibilité}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration OpenStack. Essais rejouables.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Front Next.js sur une API documentaire}{Projet personnel}
+{\stack{Next.js, React, TypeScript, App Router, API REST}}{Portfolio}
+\begin{itemize}
+  \item Application \stack{Next.js} : App Router, pages serveur pour le premier affichage, composants client pour la recherche et les formulaires, TypeScript strict sur les contrats d'API. Tests du parcours de recherche. Le style de la réponse compte moins que le temps d'affichage et l'erreur explicite quand l'API échoue.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Test-Driven Development (LinkedIn, 2025). Programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}
