@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur web --- TypeScript, React, Python, qualité}\\[3pt]
+  {\small Mobilité Rennes $\cdot$ disponible pour le 1\textsuperscript{er} janvier 2027 $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français et anglais, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Je développe des applications web des deux côtés : écrans \stack{React / TypeScript} et services \stack{Python}, avec \stack{Git}, des tests et une mise en production que quelqu'un d'autre peut reprendre.
+À Gustave Roussy, l'application a été utilisée par des médecins. Les données étaient structurées, filtrées, exportées, et un écart arrêtait la livraison. Chez Dassault Systèmes, le module est parti avec sa suite de tests. Cursor et Claude font partie du quotidien : ils accélèrent le premier jet, la revue reste la mienne.
+Node.js, je le pratique sur une API personnelle branchée aux mêmes écrans. GCP, je ne l'ai pas opéré en production : le cloud que j'ai touché est Azure, et des machines OpenStack. Je viens apprendre Firestore, Cloud Functions et App Engine sur votre plateforme, à partir de cette base.
+
+\section{Compétences}
+\small
+\textbf{Web :} TypeScript, JavaScript, React, HTML, CSS, API HTTP. Python, FastAPI, PostgreSQL, SQL.\\[1pt]
+\textbf{Back voisin :} une API \stack{Node.js} personnelle (liste, détail, erreur). La production back que j'ai livrée est en Python et en Java.\\[1pt]
+\textbf{Qualité :} Git, revues, tests automatisés, Docker, CI, documentation de reprise. Cursor et Claude, avec un regard critique sur le diff.\\[1pt]
+\textbf{Données :} requêtes, exports, contrôles d'effectifs. Le traitement de gros volumes d'images, je le prendrai sur les jeux de SkyVisor.\\[1pt]
+\textbf{Langues :} français natif, anglais professionnel écrit et oral.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- React, TypeScript, API, données}{Paris / Saclay}
+\begin{itemize}
+  \item Application web métier. Interface \stack{React / TypeScript}, services \stack{Python}, base \stack{PostgreSQL}. Les médecins s'en sont servis pour de vraies séances.
+  \item Nouvelles fonctions à partir du besoin : écrans, filtres, exports. Un retour d'usage a fait réécrire l'écran. Lectures critiques environ 30\,\% plus rapides.
+  \item \stack{Git}, tests des exports, \stack{Docker}, pipeline d'intégration, health checks. Mise en production documentée pour une reprise sans l'auteur.
+  \item Données sensibles : qui exporte, quel lot, quelle heure. Même exigence que je mettrais sur des inspections qu'un client doit pouvoir retrouver.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- qualité, revues, évolution d'un produit}{Vélizy}
+\begin{itemize}
+  \item Module réécrit dans un produit déjà en service. Conception, développement, tests. \stack{Java 17 / Spring Boot}, \stack{TDD}, JUnit, environ 85\,\% de couverture.
+  \item Environ 35\,\% sur les chemins critiques, mesuré. Revues de code, choix techniques discutés avec les référents, spécification tenue. Le code a été gardé par l'équipe.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- revue, agents de code, services}{Paris}
+\begin{itemize}
+  \item Services consommés par d'autres équipes. Cursor et Claude pour accélérer, puis relecture obligatoire. Un diff que je ne comprends pas ne part pas.
+  \item Cloud déjà pratiqué côté Azure (services, configurations Terraform). Je transpose la lecture d'une config et d'un incident, pas un historique GCP.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{API Node devant les écrans React}{Projet personnel}
+{\stack{Node.js, TypeScript, React}}{À montrer}
+\begin{itemize}
+  \item Les écrans de liste et de détail, déjà écrits en React, appellent une petite API \stack{Node.js} : lecture, erreur, validation d'un champ. Le but est de tenir les deux bouts du même parcours, front et back, dans le même langage.
+  \item Ce n'est pas la plateforme SkyVisor. C'est le code que je peux ouvrir en entretien pour parler de Node sans le confondre avec l'API Python de Gustave Roussy.
+\end{itemize}
+
+\cvrole{Arcane --- fonctionnalité menée jusqu'à l'usage}{2026}
+{\stack{Python, interface, exports, tests manuels tenus}}{Utilisée par des cliniciens}
+\begin{itemize}
+  \item Parcours complet : besoin, écran, règle, fichier de sortie, notice. Les utilisateurs terminent la séance sans moi. La suite de tests automatiques manque encore : c'est écrit, pas caché.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, systèmes. TOEIC 950/990. Anglais pour un échange technique, y compris à l'oral.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\section{Langues}
+\small
+\textbf{Français} natif, écrit et oral $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990, écrit et oral $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur front-end --- TypeScript, React, applications cliniques}\\[3pt]
+  {\small Paris, mobilité Buc $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Première expérience de développement web, côté interface, sur une application que des médecins ont utilisée.
+À Gustave Roussy, j'ai écrit les écrans \stack{React / TypeScript}, le \stack{HTML} et le \stack{CSS} d'un outil de données cliniques, branché sur une API. Les experts cliniques disaient le besoin. Je le coupais en composants, je le montrais, je corrigeais après la séance réelle.
+Je maîtrise \stack{Git}, les tests et la revue. La chaîne d'intégration que j'ai tenue est \stack{GitHub Actions} : le même geste qu'un pipeline GitLab ou Jenkins. Le viewer d'images et les algorithmes de traitement, je les prendrai avec l'équipe de visualisation. Le contact clinique et la barre de qualité, eux, sont déjà en place.
+
+\section{Compétences}
+\small
+\textbf{Front :} TypeScript, JavaScript, React, HTML5, CSS. Composants avec une responsabilité claire, états de chargement et d'erreur, écrans repris par quelqu'un d'autre.\\[1pt]
+\textbf{Autour :} API HTTP, PostgreSQL, Git, tests de non-régression, revues de code, Docker. CI pratiquée. Packaging npm vu dans les projets front.\\[1pt]
+\textbf{Métier :} traduction d'un besoin clinique en critère, allers-retours avec le médecin, intérêt pour l'image médicale à partir de ce travail, pas d'une carrière de traitement d'image.\\[1pt]
+\textbf{Équipe :} agile, planification, explication d'un choix à un expert qui ne code pas. Français natif, anglais professionnel.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- React, TypeScript, cliniciens}{Paris / Saclay}
+\begin{itemize}
+  \item Application web de données cliniques. J'ai tenu l'interface : \stack{React / TypeScript}, structure des écrans, appels à l'API, affichage des erreurs, exports que le médecin peut rouvrir.
+  \item Les composants ont une responsabilité : liste, détail, saisie, export. Un écran qui mélange les trois a été recoupé quand l'usage l'a montré.
+  \item Collaboration avec les cliniciens et les biostatisticiens. Un retour de séance a fait réécrire l'écran. Les fichiers de sortie portent le patient, le lot et l'heure.
+  \item \stack{Git}, tests sur les exports, \stack{Docker}, pipeline d'intégration. Environ 30\,\% sur les lectures critiques qui nourrissent l'écran. Documentation de reprise.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- qualité, revues, tests}{Vélizy}
+\begin{itemize}
+  \item Module dans un produit déjà en service. \stack{Java 17 / Spring Boot}. \stack{TDD}, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques.
+  \item Revues de code données et reçues. Chaque correctif part d'un test qui échoue. Le code a été gardé par l'équipe. Même barre que je veux tenir sur un viewer : pas de fonctionnalité sans non-régression.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- application web, API}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc, équipe de quatre. Pages web, \stack{JavaScript}, API REST, plusieurs services derrière un point d'entrée. Première pratique d'une interface branchée sur des services séparés.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Arcane --- interface pour une revue clinique}{2026}
+{\stack{Python, interface, protocole, exports}}{Utilisée par des cliniciens}
+\begin{itemize}
+  \item Écran en deux temps. Le clinicien note d'abord sans voir le raisonnement, puis note le raisonnement. L'interface empêche de sauter l'étape. La session se reprend. Trois fichiers sortent.
+  \item C'est le type de viewer que je sais poser autour d'un résultat calculé ailleurs : le médecin voit, le fichier reste exploitable, la limite est écrite. Les algorithmes d'image de GE, je les afficherai de la même façon, sans les réécrire.
+\end{itemize}
+
+\cvrole{Composants d'un écran de liste clinique}{Dans l'application Gustave Roussy}
+{\stack{React, TypeScript, CSS, HTTP}}{Production}
+\begin{itemize}
+  \item Liste, détail, formulaire, libellés, contrastes, état désactivé quand le rôle manque. Le style sert un usage quotidien, pas une maquette.
+  \item Je peux ouvrir le découpage en entretien : quel composant décide, lequel affiche, lequel appelle l'API.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, interfaces, bases de données. TOEIC 950/990. Anglais lu et parlé dans un contexte technique.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, interfaces, bases de données. Première pratique du développement web en stage, prolongée depuis sur des applications utilisées.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+À l'aise pour travailler avec un expert clinique en français et lire une spécification en anglais.
+
+\end{document}

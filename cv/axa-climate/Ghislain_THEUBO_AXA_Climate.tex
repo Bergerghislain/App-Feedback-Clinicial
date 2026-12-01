@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Junior Python Developer --- API, pipelines, Docker, mise en production}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Diplôme d'ingénieur, Grenoble INP -- Ensimag $\cdot$ TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag, informatique et mathématiques appliquées. \stack{Python} est le langage dans lequel j'ai livré un service utilisé, pas seulement un notebook.
+À Gustave Roussy, j'ai mis en production des traitements et une API : requêtes, contrôles, \stack{Docker}, health checks, pipeline d'intégration. Les utilisateurs étaient des médecins et des biostatisticiens. Un résultat faux se voyait.
+Le cloud que j'ai modifié est Azure, avec des configurations \stack{Terraform} chez Shift Technology. AWS, GitLab et les données climatiques, je les prends sur Altitude. Docker, le pipeline et le réflexe de mesurer avant d'annoncer, je les ai déjà.
+
+\section{Compétences}
+\small
+\textbf{Python :} services, scripts, pandas, API REST, FastAPI, lecture et transformation de fichiers, tests sur les sorties.\\[1pt]
+\textbf{Données :} SQL, PostgreSQL, pipelines rejouables, contrôles d'effectifs, logs, health checks.\\[1pt]
+\textbf{Prod :} Docker, Git, GitHub Actions. Terraform lu et modifié sur des configurations de services. La CI GitLab et AWS, je les prends avec la même discipline.\\[1pt]
+\textbf{Produit :} besoin du client traduit en paramètre d'API, performance mesurée, communication claire avec des profils non techniques.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, API, pipelines}{Paris / Saclay}
+\begin{itemize}
+  \item Services \stack{Python / FastAPI} et traitements \stack{SQL} mis à disposition de l'équipe. Les cliniciens interrogeaient des données, filtraient, exportaient. Le service a vécu après la démo.
+  \item Pipelines de contrôle : effectifs, clés, lignes d'export. Un écart arrêtait la livraison. Les lectures critiques ont gagné environ 30\,\%, mesuré.
+  \item Image \stack{Docker}, health checks, logs, \stack{GitHub Actions}. On voyait si le traitement avait tourné sans ouvrir la machine de l'auteur.
+  \item Paramètres d'API alignés sur le besoin réel. Quand l'usage contredisait le cahier, on changeait le contrat, pas seulement le commentaire.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- services, Terraform, fiabilité}{Paris}
+\begin{itemize}
+  \item Services de plateforme consommés par d'autres équipes. Surveillance du comportement réel, correction quand la promesse n'était pas tenue.
+  \item Configurations \stack{Terraform} autour d'Azure. Je les lis, je les modifie, je les fais relire. AWS reste à prendre. La forme du fichier d'infra, elle, m'est déjà familière.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- performance, tests, livraison}{Vélizy}
+\begin{itemize}
+  \item Module livré dans un produit existant. Tests tenus, environ 85\,\% de couverture, environ 35\,\% sur les chemins critiques, mesuré avant d'être annoncé.
+  \item Découpage avec les référents, alerte quand le périmètre menaçait la qualité. Dossier repris par l'équipe.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Contrôles rejouables sur un jeu de fichiers}{Projet personnel}
+{\stack{Python, pandas, SQL}}{Rejouable}
+\begin{itemize}
+  \item Script qui lit des fichiers, normalise les colonnes, charge une cible et écrit un rapport : lignes, clés, sommes. Je le relance après chaque changement. Le rapport est le livrable.
+  \item C'est le geste d'un pipeline d'acquisition à petite échelle : entrée, transformation, contrôle, trace. Les données climatiques d'Altitude, je les brancherai sur cette habitude.
+\end{itemize}
+
+\cvrole{API de consultation}{Gustave Roussy}
+{\stack{Python, FastAPI, Docker}}{Utilisée}
+\begin{itemize}
+  \item Endpoints de lecture avec filtres, erreurs explicites, health check. Déployée pour des utilisateurs qui ne lisent pas le code. La doc de passation dit comment la relancer.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, méthodes numériques. TOEIC 950/990. Communication en anglais sur un sujet technique.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, données, systèmes. Bac+5. Python est le fil depuis les stages jusqu'au dernier CDD.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+J'explique un choix de mise en production : ce qui est mesuré, ce qui est surveillé, ce qui reste à industrialiser.
+
+\end{document}
