@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur fullstack junior --- Java, Spring Boot, Angular, API}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ 2 jours de télétravail possibles $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Six mois chez Dassault Systèmes sur un module \stack{Java 17 / Spring Boot} livré à l'équipe : modèle, API, tests, documentation.
+Neuf mois à Gustave Roussy sur une application web métier : API, base, interface \stack{React / TypeScript}, droits, incidents, mises en route.
+L'\stack{Angular} que je montre est une console personnelle branchée sur une API métier, pas une application de production. Je la défends écran par écran.
+Les agents de code font partie de mon quotidien. Je reste responsable de chaque commit : relecture, tests, pas de merge d'un diff que je ne comprends pas.
+
+\section{Compétences}
+\small
+\textbf{Back :} Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, API REST, PostgreSQL. Quarkus, Redis, Keycloak : à prendre sur le socle de l'équipe, à partir de Spring et des jetons déjà livrés.\\[1pt]
+\textbf{Front :} TypeScript, React en production (Gustave Roussy). Angular : projet personnel, services HTTP, formulaires, garde de route. OAuth2 : le modèle de jeton et de rôles est celui que j'ai déjà posé en JWT.\\[1pt]
+\textbf{Usine :} Git, Maven, JUnit, TDD, Docker, CI. Jenkins, Artifactory et Argo CD : je les prendrai comme je prends un pipeline déjà en place.\\[1pt]
+\textbf{Agents :} Claude, Cursor. Le développeur signe le code. IntelliJ et VS Code. Jira et Confluence : usage d'équipe, tickets et comptes rendus.
+
+\section{Expérience}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, Spring Boot, tests}{Vélizy}
+\begin{itemize}
+  \item Réécriture d'un module d'une application existante, utilisée par d'autres équipes. J'ai d'abord lu l'ancien comportement, puis réécrit le modèle et les services.
+  \item \stack{Java 17}, \stack{Spring Boot}, Spring MVC, Spring Data JPA, Hibernate. API interne, transactions, cas d'erreur explicites. Environ 35\,\% de gain sur les chemins critiques, mesuré.
+  \item \stack{TDD} et JUnit, couverture d'environ 85\,\%. Chaque correctif part d'un test qui échoue. \stack{Git}, revues, pipeline d'intégration, \stack{Maven}.
+  \item Priorisation MoSCoW avec les référents. Le module a été repris par l'équipe : dossier de modèle, suite de tests, historique lisible. Agile, rituels, tickets.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- API, PostgreSQL, interface web}{Paris / Saclay}
+\begin{itemize}
+  \item Application transverse pour des cliniciens : API \stack{Python / FastAPI}, \stack{PostgreSQL}, interface \stack{React / TypeScript}. Maintenance évolutive et corrective, pas un prototype abandonné.
+  \item Droits par rôle, jetons, journalisation. Un export laisse une trace. Les incidents se diagnostiquent dans les logs, se corrigent, se rejouent.
+  \item Analyses d'impact avant de toucher une requête. Les lectures critiques ont gagné environ 30\,\%. Tests de non-régression sur les exports. \stack{Docker}, health checks, mises en route documentées.
+  \item Accompagnement des utilisateurs : écran, critère d'acceptation, correction quand l'usage réel ne collait pas au cahier.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- qualité du code produit avec un agent}{Paris}
+\begin{itemize}
+  \item Services de plateforme, revues, contrats. Usage quotidien de Claude et Cursor pour proposer un correctif.
+  \item Règle tenue : je lis le diff, je lance les tests, je refuse ce que je ne saurais pas expliquer en revue. Le fait que le brouillon vienne d'un modèle ne change pas la responsabilité du push.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Console Angular sur une API métier}{Projet personnel}
+{\stack{Angular, TypeScript, HTTP, formulaires}}{À montrer en entretien}
+\begin{itemize}
+  \item Écran de liste, écran de détail, formulaire, appels HTTP vers une API, gestion de l'erreur et de l'état de chargement. Garde de navigation quand la session n'a pas le rôle.
+  \item Les réponses d'API sont typées. Un champ manquant s'affiche comme une erreur, pas comme un écran blanc. Le formulaire ne part pas si le champ obligatoire est vide.
+  \item J'ai écrit cette console pour connaître les zones de friction d'Angular (découpage, services, typage) avant de maintenir un framework interne. Ce n'est pas une application en production, et ce n'est pas l'interface de Gustave Roussy, qui est en React.
+  \item Côté jeton : l'API refuse sans rôle. Je sais brancher ce contrôle. Keycloak et OAuth2 sur l'usine de l'équipe, je les prendrai sur le socle existant, à partir de ce modèle, pas en prétendant les avoir déjà opérés.
+\end{itemize}
+
+\cvrole{Arcane --- application utilisée, pas une maquette}{2026}
+{\stack{Python, interface, exports, protocole}}{Prototype de terrain}
+\begin{itemize}
+  \item Parcours en deux temps, session reprise, trois exports identifiés. Les cliniciens s'en sont servis.
+  \item Pour un socle transverse, la leçon est celle-ci : l'outil est fini quand quelqu'un d'autre termine le geste, et quand le fichier de sortie se rapproche de la saisie. Le correctif qui suit un incident part d'un cas, pas d'une impression.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, bases de données, tests, Linux. Certification Coursera, programmation orientée objet en Java. Certification LinkedIn, TDD, 2025. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation objet, bases de données, systèmes. Bac+5. Débutant au sens du poste : je n'ai pas dix ans de Java, j'ai un module livré et une application web métier derrière moi.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+J'accompagne un utilisateur sur son écran, je fais l'analyse d'impact avant de toucher au socle, et je reste l'auteur du commit même quand le brouillon vient d'un agent.
+
+\end{document}

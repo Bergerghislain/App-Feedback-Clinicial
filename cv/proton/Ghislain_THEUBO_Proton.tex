@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Product Engineer --- React, TypeScript, Python, Java, agents}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Début de carrière, avec du logiciel déjà en production et repris par d'autres.
+À Gustave Roussy, j'ai porté une fonctionnalité de bout en bout : besoin des cliniciens, API \stack{Python}, données \stack{PostgreSQL}, interface \stack{React / TypeScript}, tests, mise en route, puis correction après l'usage réel.
+Chez Dassault Systèmes, le module \stack{Java / Spring Boot} est parti avec sa suite de tests. Chez Shift Technology, Claude et Cursor proposent le brouillon. Je définis la tâche, je relis le diff, je refuse ce que je ne saurais pas expliquer.
+La confiance, je l'ai déjà eue entre les mains : données patients, droits, journal, archives chiffrées. Une sortie incertaine se dit avant d'être livrée.
+
+\section{Compétences}
+\small
+\textbf{Full stack livré :} React, TypeScript, JavaScript, Python, FastAPI, Java 17, Spring Boot, API REST, PostgreSQL, SQL.\\[1pt]
+\textbf{Produit :} besoin écrit avec l'utilisateur, critère d'acceptation, réduction de périmètre quand le risque n'est pas levé, mesure avant d'annoncer un gain.\\[1pt]
+\textbf{Agents :} Claude et Cursor au quotidien. Tâche précise, contexte, évaluation du code généré, correctif fait main quand la suggestion est fausse.\\[1pt]
+\textbf{Confiance :} rôles, journalisation, chiffrement des exports, tests des cas qui échouent, documentation de ce qui reste incertain. Git, Docker, CI.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- fonctionnalité complète, React, Python}{Paris / Saclay}
+\begin{itemize}
+  \item Les cliniciens décrivaient un usage flou. Je l'ai coupé en écrans, en règles et en fichiers. On ne développait pas tant que le critère n'était pas écrit.
+  \item Interface \stack{React / TypeScript}, services \stack{Python / FastAPI}, \stack{PostgreSQL}. Droits, jetons, journal : qui a exporté quoi. Lectures critiques environ 30\,\% plus rapides, mesurées.
+  \item Après la mise en route, l'usage réel a contredit le cahier. L'écran a été réécrit. \stack{Docker}, health checks, tests des exports, dossier de reprise.
+  \item Les médecins s'en sont servis pour de vraies séances. La limite de l'outil était écrite : ce qu'il mesure, ce qu'il ne garantit pas.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, module repris}{Vélizy}
+\begin{itemize}
+  \item Module réécrit dans un produit déjà utilisé. \stack{Java 17 / Spring Boot}, JPA, API. \stack{TDD}, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant d'être annoncé.
+  \item J'ai tenu le périmètre quand un élargissement menaçait la suite de tests. Le dossier (modèle, tests, historique \stack{Git}) a été repris par l'équipe.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- agents de code, services}{Paris}
+\begin{itemize}
+  \item Services de plateforme en \stack{C\# / .NET}. Claude et Cursor pour le premier jet et les tests.
+  \item Le diff part seulement si je peux le défendre en revue. Un brouillon d'agent qui rate le cas d'erreur est réécrit. La responsabilité du push ne change pas selon qui a tenu le clavier.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Arcane --- outil utilisé par des cliniciens}{2026}
+{\stack{Python, interface, protocole, chiffrement}}{Prototype de terrain}
+\begin{itemize}
+  \item Parcours en deux temps, session reprise, trois exports identifiés. Les données patients restent dans une archive chiffrée, extraite le temps de la séance puis effacée.
+  \item Quelqu'un d'autre que moi termine la séance. La notice dit ce que l'outil ne couvre pas, dont l'absence de tests automatiques. C'est un logiciel de confiance à petite échelle : utile, traçable, et honnête sur sa limite.
+\end{itemize}
+
+\cvrole{Agent documentaire}{Projet personnel}
+{\stack{Python, FastAPI, RAG, évaluation, Docker}}{Prototype local}
+\begin{itemize}
+  \item Réponse qui cite ses extraits et qui refuse quand le passage ne porte pas la question. Les prompts sont dans \stack{Git}. Un jeu de questions est rejoué avant un changement.
+  \item Je m'en sers pour améliorer la consigne donnée à l'agent de code : le cas qui a échoué devient un test, pas une anecdote. API conteneurisée, logs (question, passages, réponse).
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, bases de données, systèmes. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+J'explique un arbitrage à quelqu'un qui ne code pas : le besoin, le risque, ce qui reste incertain si on livre quand même.
+
+\end{document}

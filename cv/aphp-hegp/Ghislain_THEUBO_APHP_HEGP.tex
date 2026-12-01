@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.4pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur informatique --- Python, SQL, données de santé, traçabilité}\\[3pt]
+  {\small Paris 15e $\cdot$ disponible immédiatement $\cdot$ télétravail possible $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag, informatique et mathématiques appliquées.
+Pendant neuf mois à Gustave Roussy, j'ai conçu et fait vivre une application de données cliniques : \stack{Python}, \stack{SQL}, droits d'accès, journalisation, chiffrement des exports, et documentation pour qu'une autre personne reprenne le système.
+Je travaille sous Linux, avec Git, bash et des pipelines reproductibles. J'utilise un agent de code pour aller plus vite, puis je relis ce qui part dans le dépôt.
+Je cherche à mettre cette pratique au service de l'entrepôt de l'HEGP : pseudonymisation, bulle d'analyse, requêteur, et procédures écrites.
+
+\section{Compétences}
+\small
+\textbf{Développement :} Python, bash, SQL, PostgreSQL, Git, Linux. Modèle relationnel (clés, vues, droits) que je réappliquerai sur Oracle.\\[1pt]
+\textbf{Données de santé :} recensement du besoin avec les cliniciens, séparation des identifiants, chiffrement, contrôle d'accès par rôle, piste d'audit sur les imports et les exports, documentation de procédure.\\[1pt]
+\textbf{Reproductibilité :} scripts versionnés, Docker, chaînes d'intégration, jeux de contrôles rejoués. Prêt à ordonnancer ces traitements avec Airflow.\\[1pt]
+\textbf{Agents de code :} Claude et Cursor pour le brouillon et les tests. Le diff est relu avant d'être gardé.\\[1pt]
+\textbf{Cadre :} discrétion, RGPD appliqué à des données patients, vocabulaire clinique acquis au contact des médecins.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- données cliniques, Python, SQL}{Paris / Saclay}
+\begin{itemize}
+  \item J'ai repris le besoin avec les cliniciens et les biostatisticiens : quelles données sortent, qui peut les voir, quel export est autorisé. Le périmètre et les critères d'acceptation ont été écrits avant le code.
+  \item Services \stack{Python}, base \stack{PostgreSQL}. Les lectures les plus utilisées ont été reprises (environ 30\,\% plus rapides). Chaque table utile au métier a une requête de contrôle, pas seulement un écran.
+  \item Identifiants patients, rôles et journalisation. Un export ne part pas sans laisser une trace : qui, quand, quel lot. Les archives patients sont chiffrées. L'extraction temporaire est effacée à la fermeture.
+  \item Livraison sous Linux : \stack{Git}, \stack{bash}, image \stack{Docker}, pipeline d'intégration, health checks. La documentation de passation décrit les flux, les limites et la façon de rejouer un contrôle.
+  \item Les médecins ont utilisé l'outil pour comparer une conclusion produite par un modèle et une conclusion de réunion, sans savoir laquelle était laquelle. Le protocole et les exports CSV sont traçables.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- procédures, qualité, reprise par l'équipe}{Vélizy}
+\begin{itemize}
+  \item Réécriture d'un module existant : analyse de l'ancien fonctionnement, nouveau modèle de données, développement \stack{Java 17 / Spring Boot}, tests (\stack{TDD}, JUnit, environ 85\,\% de couverture).
+  \item Le livrable n'était pas une démo. C'était un dossier que l'équipe reprend : modèle documenté, suite de tests, historique \stack{Git} propre, règles de priorité écrites avec les référents métier.
+  \item Environ 35\,\% de gain sur les chemins critiques, mesuré avant d'être annoncé. Même discipline que je veux appliquer aux procédures de pseudonymisation : écrire le geste, le rejouer, puis seulement le déclarer conforme.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Arcane --- évaluation de conclusions cliniques}{2026}
+{\stack{Python, PyQt, AES, exports identifiés}}{Prototype utilisé par des cliniciens}
+\begin{itemize}
+  \item Application de bureau. Le clinicien note d'abord la conclusion sans voir le raisonnement du modèle, puis note le raisonnement. L'ordre est verrouillé, la session se reprend, trois CSV sortent avec patient, lot et horodatage.
+  \item Les données patients restent dans une archive \stack{AES}. L'extraction est temporaire et nettoyée à la fermeture. L'exécutable s'utilise sans geste technique. La documentation dit ce que l'outil ne fait pas : pas de base centrale, pas encore de batterie de tests automatiques.
+  \item Le protocole est le livrable autant que le code. Il dit qui lance la séance, ce qui est noté à chaque temps, et comment on rapproche ensuite les CSV. Un médecin peut refaire la séance sans moi.
+\end{itemize}
+
+\cvrole{Bac à sable de pseudonymisation}{Projet personnel}
+{\stack{Python, SQL, bash, journal d'export}}{Prototype local, données fictives}
+\begin{itemize}
+  \item Fichier tabulaire fictif : identité directe d'un côté, variables d'étude de l'autre. Un script \stack{Python} calcule un identifiant pseudonyme stable, écrit la table de correspondance dans un fichier à part, et ne charge dans la base d'analyse que le pseudonyme et les colonnes du projet.
+  \item Vues \stack{SQL} par périmètre. Une étude ne voit pas les colonnes des autres. Un contrôle automatique échoue si un nom, un prénom ou un identifiant source apparaît dans la base d'analyse.
+  \item Script \stack{bash} qui rejoue le chargement de zéro. Chaque import et chaque export ajoute une ligne : date, auteur, nombre de lignes, destination. La procédure écrite dit qui a le droit d'ouvrir la table de correspondance, et que l'espace d'analyse n'a pas ce droit.
+  \item Ce n'est pas l'entrepôt de l'HEGP. C'est le geste, en petit, que je veux reprendre avec le référent technique : recenser le besoin, séparer les identifiants, cloisonner, tracer, documenter.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Bases de données relationnelles, systèmes, Linux, génie logiciel. Les travaux sont rendus sous \stack{Git}. C'est de là que viennent le SQL et les scripts, pas d'un outil appris le mois dernier.
+  \item TOEIC 950/990. Anglais scientifique lu et écrit : spécification, article de méthode, compte rendu.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Le classement est celui de la promotion, pas un titre ajouté.
+\end{itemize}
+
+\section{Transmission}
+\small
+Quatre ans de préparation aux concours d'écoles d'ingénieurs, puis tutorat de mathématiques à l'Université Grenoble Alpes. La séance est préparée, l'exercice est refait par la personne, la correction vient après. Même habitude avec un clinicien : une contrainte technique dite sans jargon, puis vérifiée.
+
+\end{document}

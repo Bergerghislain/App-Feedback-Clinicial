@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur --- Linux, Docker, CI, services, bases cloud}\\[3pt]
+  {\small Paris $\cdot$ disponible pour le 1\textsuperscript{er} février 2027 $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Anglais professionnel, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Je fais tourner des services sous Linux : processus, logs, conteneur, chaîne d'intégration, et un diagnostic qui part du symptôme.
+À Gustave Roussy, l'application clinique était dans \stack{Docker}, avec health checks et journaux structurés. Au LIG, j'ai rejoué des migrations de machines \stack{OpenStack}. Chez CAMTEL, \stack{Docker} et \stack{Kubernetes} sur une petite équipe. Chez Shift Technology, des configurations \stack{Terraform} autour de services Azure, et la correction quand le service ne tenait pas.
+Je n'administre pas encore un compte AWS, GCP ou Scaleway. Les fondamentaux Linux, le script, le conteneur et la relecture d'un pipeline, oui. L'inférence et les GPU, je les prendrai au contact de l'équipe IA.
+
+\section{Compétences}
+\small
+\textbf{Linux :} shell, services, droits, logs, diagnostic. Bash pour rejouer un chargement ou une mise en route.\\[1pt]
+\textbf{Conteneurs :} Docker au quotidien. Kubernetes sur un déploiement d'équipe, assez pour lire un manifeste et le modifier avec quelqu'un de plus avancé.\\[1pt]
+\textbf{Automatisation :} Git, GitHub Actions, scripts reproductibles. Terraform vu pour des configurations de services, pas comme responsable d'un landing zone.\\[1pt]
+\textbf{Réseau :} TCP/IP, DNS, HTTP et TLS pratiqués en faisant parler un service. Le pare-feu et le NAT, je les reprends sur vos environnements.\\[1pt]
+\textbf{Données et IA :} PostgreSQL, Python, un service LLM local conteneurisé. Anglais professionnel.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Linux, Docker, observabilité}{Paris / Saclay}
+\begin{itemize}
+  \item Application sous Linux. Image \stack{Docker}, health checks, logs structurés, pipeline \stack{GitHub Actions}. Une panne se lit sans ouvrir le notebook de l'auteur.
+  \item \stack{PostgreSQL}, sauvegarde du geste de déploiement dans la documentation de passation. Scripts \stack{bash} pour rejouer un contrôle.
+  \item Le service a été utilisé par des médecins. La fiabilité n'était pas un slide : un export qui ne collait pas arrêtait la livraison.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- services, Terraform, incidents}{Paris}
+\begin{itemize}
+  \item Services de plateforme consommés par d'autres équipes. Quand le comportement réel s'écartait du contrat, on corrigeait à partir des traces.
+  \item Configurations \stack{Terraform} autour d'Azure. Je lis et je modifie une config avec revue. Je ne me présente pas comme l'administrateur du cloud.
+\end{itemize}
+
+\cvrole{LIG --- Laboratoire d'informatique de Grenoble}{Février 2025 -- mars 2025}
+{Stage --- OpenStack, essais rejouables}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration de machines virtuelles \stack{OpenStack} sur Grid'5000, avec Alain Tchana. Mesure du compromis performance / disponibilité. Chaque essai se relançait. Première pratique d'infrastructure, encore encadrée, assez concrète pour en parler devant un terminal.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- Docker, Kubernetes}{Yaoundé}
+\begin{itemize}
+  \item Équipe de quatre. API \stack{Python}, \stack{Docker}, \stack{Kubernetes}. Plusieurs services, un point d'entrée, des données qu'il ne fallait pas mélanger. Orchestration modeste, suffisante pour déployer et diagnostiquer avec un pair.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Service LLM local conteneurisé}{Projet personnel}
+{\stack{Python, FastAPI, Docker, logs}}{Prototype}
+\begin{itemize}
+  \item L'assistant documentaire tourne dans un conteneur, derrière une API, sous Linux. Les logs gardent la question, les passages, le modèle, la réponse. Le lancement est une commande, écrite, rejouable.
+  \item C'est mon plus petit workload IA : pas de GPU, pas de cloud souverain. La forme est celle que je veux apprendre à opérer chez Craft AI, sur vos clusters et vos modèles.
+\end{itemize}
+
+\cvrole{Scripts de contrôle rejouables}{Autour des données Gustave Roussy}
+{\stack{Bash, Python, SQL}}{Usage réel}
+\begin{itemize}
+  \item Un script refait le contrôle d'un export : lignes, clés, écart. S'il échoue, on ne livre pas. Même discipline que je mettrais sur un pipeline : l'échec est visible, la commande est dans Git.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Systèmes, réseaux, logiciel. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, à l'écrit et à l'oral, TOEIC 950/990.\\[1pt]
+Je décris une panne dans l'ordre : symptôme, ce que j'ai lu, hypothèse, essai, ce qui reste ouvert.
+
+\end{document}

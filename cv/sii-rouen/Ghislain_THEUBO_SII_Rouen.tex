@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur --- C\# / .NET, API, Java, qualité}\\[3pt]
+  {\small Mobilité Rouen $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Diplôme d'ingénieur, Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Je démarre, avec déjà du code livré et relu.
+Trois mois chez Shift Technology sur des services \stack{C\# / .NET} : API, revue, correction à partir des traces. Six mois chez Dassault Systèmes sur un module \stack{Java / Spring Boot}, avec tests et couverture tenue. Neuf mois à Gustave Roussy sur une API et une base, avec des utilisateurs réels.
+\stack{Angular} et \stack{React} sont dans mon parcours front : React en production, Angular sur une console personnelle. Git, tests unitaires, agile. Je veux approfondir l'écosystème .NET sur des applications qui durent, pas enchaîner des proofs of concept.
+
+\section{Compétences}
+\small
+\textbf{.NET :} C\#, services, API REST, revue de code, diagnostic. La période de production est courte (septembre à novembre 2026). Je la défends dans le détail, je ne l'étire pas.\\[1pt]
+\textbf{Autour :} Java 17, Spring Boot, SQL, Git, tests unitaires, CI, Docker. Azure vu sur les services Shift Technology.\\[1pt]
+\textbf{Front :} TypeScript, React livré. Angular : projet personnel, liste, détail, formulaire.\\[1pt]
+\textbf{Équipe :} besoin traduit en solution, anomalies suivies jusqu'au correctif, documentation pour la maintenance.
+
+\section{Expérience}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- C\# / .NET, API}{Paris}
+\begin{itemize}
+  \item Services de plateforme en \stack{C\# / .NET}, consommés par d'autres équipes. API, contrats, revue.
+  \item Une anomalie se diagnostique dans les traces, puis se corrige par un diff petit. Pas de réécriture cosmétique.
+  \item Claude et Cursor pour le brouillon. Le push reste le mien : tests lancés, lignes assumées. Configurations Terraform et services Azure autour de ces API, lues et modifiées avec revue.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, conception}{Vélizy}
+\begin{itemize}
+  \item Participation à l'analyse de l'existant, puis réécriture d'un module. \stack{Java 17 / Spring Boot}, modèle, API, persistance.
+  \item \stack{TDD}, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques. \stack{Git}, revues, pipeline d'intégration. Le dossier a été repris par l'équipe.
+  \item Priorisation avec les référents. Le périmètre tenu vaut mieux qu'une fonctionnalité non testée.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- API, SQL, maintenance}{Paris / Saclay}
+\begin{itemize}
+  \item API et base \stack{PostgreSQL} pour une application utilisée. Droits, journal, exports. Lectures critiques environ 30\,\% plus rapides.
+  \item Anomalies d'export corrigées, tests de non-régression, documentation de maintenance. Les utilisateurs étaient des médecins : le correctif se voyait.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Console Angular sur une API}{Projet personnel}
+{\stack{Angular, TypeScript, HTTP}}{À montrer}
+\begin{itemize}
+  \item Liste, détail, formulaire, gestion de l'erreur et du rôle. Branchée sur une API déjà écrite. Ce n'est pas l'interface de Gustave Roussy, qui est en React.
+  \item Utile si le projet client a un front Angular à côté du .NET. Je la défends écran par écran.
+\end{itemize}
+
+\cvrole{Arcane --- application maintenue après la première version}{2026}
+{\stack{Python, exports, documentation}}{Utilisée}
+\begin{itemize}
+  \item Le premier écran ne suffisait pas. La session se reprend, les exports se rapprochent de la saisie, la notice dit ce qui manque. Exemple de maintenance : le logiciel vit après la démo.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Programmation objet, bases de données, tests. Certification Coursera, Java. Certification LinkedIn, TDD, 2025. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation objet, bases de données. Le poste accueille un début de carrière : c'est le cas, avec déjà trois contextes de livraison.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}

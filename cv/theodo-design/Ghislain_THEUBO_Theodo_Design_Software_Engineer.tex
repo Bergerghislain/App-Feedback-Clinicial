@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Software Engineer fullstack --- Java, Python, React, qualité logicielle}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ hybride $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (informatique et mathématiques appliquées, Bac+5), 0 à 2 ans d'expérience professionnelle, stages compris.
+Je conçois et livre des applications utiles : je pars du problème client, j'écris du code testé, je le déploie, et je le reprends quand il casse.
+Chez Dassault Systèmes, j'ai réécrit un module produit en \stack{Java 17 / Spring Boot}, en TDD, avec environ 85\,\% de couverture et environ 35\,\% de gain sur les chemins critiques.
+À Gustave Roussy, j'ai porté une plateforme clinique de bout en bout (\stack{Python / FastAPI}, \stack{PostgreSQL}, interface \stack{React}), au contact direct des utilisateurs.
+J'utilise un LLM pour accélérer le plan, le brouillon et les tests, puis je relis le diff avant de le merger.
+Je cherche un CDI de software engineer à Paris, en petite équipe projet, avec un coach et une exigence de qualité sur tout le cycle, de la conception à la production.
+
+\section{Compétences}
+\small
+\textbf{Fullstack :} Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Python, FastAPI, API REST, React, TypeScript, Node, PostgreSQL, SQL.\\[1pt]
+\textbf{Qualité :} TDD, JUnit, tests unitaires et d'intégration, clean code, revues de code, refactoring, debugging, Git, CI/CD, GitHub Actions, Docker.\\[1pt]
+\textbf{Produit et delivery :} agile, squad, recueil du besoin, critères d'acceptation, pair programming, documentation de reprise, explication à des profils non techniques.\\[1pt]
+\textbf{IA au service du code :} Claude, Cursor, relecture systématique des sorties, prompting. Appétence GenAI, sans confondre un brouillon de modèle et un logiciel livré.\\[1pt]
+\textbf{Autres :} C\# / .NET, Azure, Linux, microservices.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- fullstack, produit, données sensibles}{Paris / Saclay}
+\begin{itemize}
+  \item Application métier portée de bout en bout : services \stack{Python / FastAPI}, \stack{PostgreSQL}, interface \stack{React / TypeScript}. Authentification JWT, rôles, validation des entrées, journalisation sur données cliniques.
+  \item Traduction du besoin des cliniciens en périmètre, critères d'acceptation et livraisons incrémentales. L'outil a été utilisé, pas seulement démontré.
+  \item Lectures SQL critiques environ 30\,\% plus rapides, tests automatisés, image \stack{Docker}, pipeline \stack{GitHub Actions}. Health checks et logs pour diagnostiquer sans rester dans un notebook.
+  \item Protocole d'évaluation des sorties d'IA : comparaison aveugle, score, exports traçables. Documentation de passation pour qu'une autre équipe reprenne le système.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- réécriture produit, TDD, Java}{Vélizy}
+\begin{itemize}
+  \item Réécriture du module Survey de 3DSwym : analyse de l'existant, nouveau modèle de données, conception, développement et livraison d'un remplaçant maintenable.
+  \item Backend \stack{Java 17 / Spring Boot} (MVC, Spring Data JPA, Hibernate), \stack{TDD} et JUnit. Environ 85\,\% de couverture et environ 35\,\% de gain sur les chemins critiques, mesurés avant d'être annoncés.
+  \item Agile avec les champions produit : recueil du besoin, benchmark, priorisation MoSCoW, revues de code, \stack{Git} et \stack{CI/CD}. Le critère de fin était un socle que l'équipe peut faire évoluer sans moi.
+\end{itemize}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- services, revues, fiabilité}{Paris}
+\begin{itemize}
+  \item Services de plateforme en \stack{C\# / .NET}, APIs, \stack{Azure} (Cosmos DB, Service Bus), \stack{Terraform}. Revues de code, livraison incrémentale, correction de dette, surveillance du comportement réel.
+  \item LLM (Claude, Cursor) comme outil d'ingénierie : plan, brouillon de correctif et de tests, relecture ligne à ligne. Le modèle accélère, il ne signe pas le merge.
+\end{itemize}
+
+\cvrole{LIG --- Laboratoire d'informatique de Grenoble}{Février 2025 -- mars 2025}
+{Stage cloud --- migration de machines virtuelles}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration de VM \stack{OpenStack} sur Grid'5000. Mesure performance / disponibilité et automatisation pour rejouer les essais.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- projet Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- logiciel au contact de l'utilisateur}{Montbonnot}
+\begin{itemize}
+  \item Modules de contrôle en \stack{C / FreeRTOS} et \stack{Python} pour un fauteuil à assistance électrique. Prototypes successifs, tests terrain, latence de commande réduite d'environ 40\,\%, arrêt sur obstacle, code open source.
+\end{itemize}
+
+\cvrole{CAMTEL --- centre régional, Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire ingénieur logiciel --- API, microservices}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc, équipe de quatre : \stack{Python / Django}, \stack{API REST}, \stack{microservices}, \stack{Docker} et Kubernetes. Baisse mesurée d'environ 20\,\% des coûts de maintenance.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Arcane --- application d'évaluation utilisée par des cliniciens}{2026}
+{\stack{Python, interface bureau, exports structurés, chiffrement}}{Prototype terrain}
+\begin{itemize}
+  \item Parcours en deux temps, reprise de session, trois exports CSV identifiés. Archive chiffrée, exécutable packagé, documentation de reprise. Les limites (pas de service central, pas encore de batterie de tests automatiques) sont écrites, pas cachées.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, systèmes d'information et génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique et de mathématiques appliquées. Socle logiciel, données et systèmes. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Programming Foundations : Test-Driven Development (LinkedIn, 2025). Initiation et programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Quatre ans de tutorat de préparation aux concours d'écoles d'ingénieurs, puis tutorat de mathématiques à l'Université Grenoble Alpes.
+
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur --- Python, services LLM, Docker, CI, transmission}\\[3pt]
+  {\small Paris $\cdot$ disponible pour une prise de poste au 1\textsuperscript{er} février 2027 $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Anglais B2, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag. Je déploie des services \stack{Python} sous Linux : API, conteneur, chaîne d'intégration, logs, et une documentation pour que l'utilisateur s'en serve sans moi.
+J'ai mis en ligne une application de données cliniques à Gustave Roussy, et un service de plateforme chez Shift Technology. À côté, j'ai construit un prototype d'assistant documentaire : retrieval, réponse citée, refus quand le contexte ne porte pas la question, jeu d'évaluation rejoué.
+Je livre le service, je le surveille, et j'explique à un public non spécialiste ce qu'il fait. Le volet formation m'est familier : quatre ans de tutorat, puis des séances de mathématiques à l'Université Grenoble Alpes.
+
+\section{Compétences}
+\small
+\textbf{Services :} Python, API REST, FastAPI, Docker, Linux, Git, CI/CD, logs, health checks. Kubernetes vu en projet d'équipe (CAMTEL), pas comme administrateur quotidien.\\[1pt]
+\textbf{LLM :} prompting, RAG, citations, évaluation d'un jeu de questions, agents outillés, protocole d'outils de type MCP. Mise à disposition locale derrière une API. Prise en main de l'inférence, pas une exploitation vLLM ou Llama.cpp déjà en production.\\[1pt]
+\textbf{Suivi :} traces de requête, passages retrouvés, réponse. Le principe est celui d'un registre : on sait quel modèle a répondu, sur quel contexte.\\[1pt]
+\textbf{Transmission :} expliquer un outil, écrire un guide court, accompagner quelqu'un jusqu'à ce qu'il refasse le geste seul. Anglais B2.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- service Python, déploiement, évaluation}{Paris / Saclay}
+\begin{itemize}
+  \item Application de données cliniques : \stack{Python / FastAPI}, PostgreSQL, droits, journalisation. Les utilisateurs sont des médecins et des biostatisticiens. Le service a été utilisé, pas seulement démontré.
+  \item Mise en route sous Linux : \stack{Docker}, \stack{Git}, pipeline d'intégration, health checks, logs structurés. Une panne se diagnostique sans ouvrir le notebook de la personne qui a écrit le code.
+  \item Évaluation des sorties d'un modèle : comparaison aveugle avec une référence humaine, score, exports datés. C'est le même réflexe que suivre l'usage d'un service et repérer une dérive, à l'échelle d'un laboratoire et pas encore d'une infrastructure nationale.
+  \item Documentation de reprise et passages de relais oraux. J'ai appris à dire la limite de l'outil avant qu'on lui fasse dire plus qu'il ne sait.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- services, fiabilité, agents de code}{Paris}
+\begin{itemize}
+  \item Services de plateforme consommés par d'autres équipes. Revues, contrats d'API, surveillance du comportement réel, correction quand le service ne tient pas sa promesse.
+  \item Usage quotidien de Claude et Cursor. Le modèle propose, je relis, je teste, je garde la responsabilité du merge. C'est la pratique que je transmettrais dans une formation : l'assistant accélère, il ne signe pas.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- services, Docker, Kubernetes}{Yaoundé}
+\begin{itemize}
+  \item Application en équipe de quatre : Python, API, \stack{Docker} et \stack{Kubernetes}. Plusieurs services, un point d'entrée, des données d'exploitation à ne pas mélanger. Première mise en pratique de l'orchestration, encore modeste, suffisante pour lire un déploiement et le modifier avec quelqu'un de plus avancé.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Agent documentaire --- service LLM local}{Projet personnel}
+{\stack{Python, FastAPI, retrieval, évaluation, Docker}}{Prototype}
+\begin{itemize}
+  \item Un corpus, un découpage, une recherche, une réponse qui cite ses extraits et qui refuse quand le passage ne contient pas la réponse. Les prompts sont versionnés. Un jeu de questions est rejoué avant d'accepter un changement de modèle ou de prompt.
+  \item Le flux est derrière une API \stack{FastAPI} conteneurisée, sous Linux. Les logs gardent la question, les passages, le modèle, la réponse. On peut revenir sur un appel. C'est le début d'un registre, à l'échelle d'un prototype.
+  \item Outils branchés sur le modèle (recherche, extraction). Boucle planifier, retrouver, répondre. Je sais expliquer ce découpage à quelqu'un qui débute, parce que je l'ai écrit pour le comprendre moi-même : schéma, commande de lancement, exemple de question qui doit être refusée.
+  \item Le service tourne en local : API, conteneur, jeu d'évaluation, notice. vLLM, Llama.cpp et les architectures mixture-of-experts, je les prendrai sur les serveurs dédiés du poste, avec l'équipe.
+\end{itemize}
+
+\cvrole{Arcane --- mesure de la qualité d'une réponse}{2026}
+{\stack{Python, protocole, exports}}{Prototype clinique}
+\begin{itemize}
+  \item Les cliniciens notent une conclusion sans savoir si elle vient du modèle ou d'une réunion, puis notent le raisonnement. Le biais de l'évaluateur est séparé de la qualité de la réponse. Les exports permettent de recompter.
+  \item Je m'en sers comme exemple de formation : une démo ne vaut pas une mesure. La séance dure le temps de faire le geste, pas le temps d'un slide.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, systèmes, Linux. Travaux sous Git. TOEIC 950/990, anglais B2 tenu à l'écrit et à l'oral.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Bac+5.
+\end{itemize}
+
+\section{Transmission}
+\small
+Quatre ans de tutorat pour les concours d'écoles d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes. Je prépare la séance, j'écris le fil conducteur, je vérifie que la personne refait l'exercice seule, je corrige sans garder le savoir pour moi.\\[1pt]
+C'est le geste du plan de formation : définir l'activité, la réaliser, accompagner après, et savoir si ça a pris. Je n'ai pas encore piloté un plan pluriannuel national. J'ai piloté des séances, de la préparation au constat que la personne y arrive sans moi.
+
+\end{document}

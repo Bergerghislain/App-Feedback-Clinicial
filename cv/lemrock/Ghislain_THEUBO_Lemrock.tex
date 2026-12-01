@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Junior AI Engineer --- Python, SQL, agents, évaluation}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag, moins de deux ans après l'école. Je sors d'un CDD où le chiffre arrêtait la livraison, et d'un prototype d'agent que je peux faire tourner.
+L'agent documentaire cite ses sources, refuse quand le contexte ne porte pas la réponse, et se réévalue sur un jeu fixe avant qu'on change le prompt. À Gustave Roussy, \stack{Python} et \stack{SQL} servaient à compter, filtrer et prouver qu'un export collait au filtre annoncé.
+Claude et Cursor sont ouverts tous les jours. Je vérifie le nombre avant de le dire. Le commerce conversationnel, je le prendrai sur vos données. La boucle trouver, livrer, mesurer, elle est déjà le geste.
+
+\section{Compétences}
+\small
+\textbf{Analyse :} Python, pandas, SQL, PostgreSQL. Effectifs, clés manquantes, écarts. Je relis un résultat avant de le partager.\\[1pt]
+\textbf{Agents :} prompts versionnés, outils, boucle, évaluation sur un jeu de questions, refus explicite. Retour utilisateur traduit en correctif de prompt ou de code.\\[1pt]
+\textbf{Mesure :} comparaison avant / après, exports datés, score recomptable. Bases suffisantes pour lire un test A/B et pour ne pas conclure sur un effectif trop petit. Le test A/B produit, je le ferai sur vos campagnes.\\[1pt]
+\textbf{Outils :} Claude Code, Cursor, Git, Docker, TypeScript sur une interface déjà livrée. Français courant, anglais professionnel.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, SQL, mesure}{Paris / Saclay}
+\begin{itemize}
+  \item Traitements \stack{Python} et \stack{SQL}. Pour chaque lot : effectif, clés, lignes d'export qui doivent coller au filtre. Un écart arrêtait la livraison. Les lectures critiques ont gagné environ 30\,\%, chiffre annoncé après mesure.
+  \item Comparaison des sorties d'un modèle à une référence humaine, en aveugle, avec un score et des CSV datés. On ne disait pas qu'un changement était meilleur sur une impression.
+  \item \stack{pandas} pour préparer un fichier et vérifier un écart sans ouvrir l'application. Documentation de la requête, pour la rejouer.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- agents de code au quotidien}{Paris}
+\begin{itemize}
+  \item Claude et Cursor pour proposer un correctif, jamais pour le pousser tel quel. Je relis, je teste, je garde ce que je comprends.
+  \item Le gain de temps est sur le premier jet. La vérification ne raccourcit pas. C'est la pratique que je mettrais dans une skill partagée : la consigne, le cas qui a échoué, le test qui reste.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- tests, chiffre mesuré}{Vélizy}
+\begin{itemize}
+  \item Module livré avec \stack{TDD} et JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré. Un gain non rejoué n'était pas annoncé.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Agent documentaire --- agent de bout en bout}{Projet personnel}
+{\stack{Python, prompts, outils, évaluation, FastAPI}}{Prototype}
+\begin{itemize}
+  \item Corpus, découpage, recherche, réponse citée. Si le passage ne contient pas la réponse, l'agent le dit. Les prompts sont dans \stack{Git}. Je les réécris, je relance le jeu, je garde le changement seulement si le score ne baisse pas.
+  \item Outils branchés : recherche, extraction. Un retour du type \og\ cette réponse invente\fg{} devient un cas du jeu, puis un correctif de prompt ou de code.
+  \item Je peux le faire tourner et dire où il échoue : retrieval incomplet, citation hors sujet, jeu trop petit pour conclure. Ce n'est pas un agent de recommandation commerce. C'est la même boucle, sur un corpus que je maîtrise.
+\end{itemize}
+
+\cvrole{Arcane --- comparer deux sorties sans se mentir}{2026}
+{\stack{Python, protocole, CSV}}{Utilisé par des cliniciens}
+\begin{itemize}
+  \item Le clinicien note sans savoir d'où vient la conclusion, puis note le raisonnement. L'ordre est verrouillé. Les exports permettent de recompter. Utile comme réflexe : une démo ne vaut pas une différence mesurée.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Statistique et calcul suffisants pour lire un intervalle, un effectif et un test. Logiciel et bases de données. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation et bases de données. Bac+5. Les stages et le CDD comptent dans les zéro à trois ans demandés.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Je dis le chiffre, la taille de l'échantillon, et ce que le chiffre ne permet pas de conclure.
+
+\end{document}

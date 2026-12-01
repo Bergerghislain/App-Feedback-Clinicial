@@ -1,0 +1,139 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur front-end --- React, TypeScript, accessibilité, tests}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ hybride $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (Bac+5).
+Je construis des interfaces utilisées par des gens qui ne sont pas développeurs, et je les raccorde à des API stables.
+À Gustave Roussy, l'interface \stack{React / TypeScript} sert des cliniciens : formulaires, statuts, contrastes, focus clavier, libellés explicites. Le back est une API \stack{FastAPI}. Les écarts visibles (bouton sans nom, parcours impossible au clavier) ont été corrigés dans les écrans, pas laissés dans un ticket.
+Les tests, la revue de code et la chaîne d'intégration font partie du livrable. Côté back, je sais lire et faire évoluer une API : \stack{Java / Spring Boot} chez Dassault Systèmes, \stack{Python} à Gustave Roussy.
+Je cherche un CDI front-end à Paris, en équipe agile, sur des applications internes où l'accessibilité et la conformité des écrans sont le sujet, pas une option.
+
+\section{Compétences}
+\small
+\textbf{Front :} React, TypeScript, JavaScript, HTML, CSS, composants réutilisables, gestion d'état, appels REST.\\[1pt]
+\textbf{Accessibilité :} WCAG, RGAA (principes appliqués : focus, ordre de tabulation, contrastes, noms accessibles, erreurs de formulaire annoncées). Correction d'écarts sur les écrans livrés, pas un poste d'auditeur à plein temps.\\[1pt]
+\textbf{Qualité :} tests unitaires et d'intégration, revues de code, Git, GitHub Actions, Jenkins (même discipline de pipeline), Bitbucket / GitLab, Docker, Scrum.\\[1pt]
+\textbf{Back consommé et écrit :} FastAPI, API REST, Java, Spring Boot, PostgreSQL, SQL.\\[1pt]
+\textbf{Angular :} composants et formulaires, en complément de React.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- React, TypeScript, API FastAPI}{Paris / Saclay}
+\begin{itemize}
+  \item Interface \stack{React / TypeScript} pour des cliniciens, branchée sur \stack{FastAPI} et \stack{PostgreSQL}. Formulaires, listes, rôles, messages d'erreur explicites.
+  \item Accessibilité des écrans livrés : focus visible, navigation clavier, contrastes, libellés sur les champs et les boutons, erreurs reliées au champ. Un parcours cassé au clavier est corrigé dans le composant avant la démo suivante.
+  \item Composants réutilisables pour les statuts et les exports, documentés pour l'équipe. Tests sur les parcours critiques, \stack{Docker}, pipeline CI.
+  \item Traduction du besoin clinicien en écrans et critères d'acceptation. Agile : cadrage, démo, correction. L'outil a été utilisé.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- qualité, tests, revue}{Vélizy}
+\begin{itemize}
+  \item Module produit réécrit en \stack{Java 17 / Spring Boot}. \stack{TDD}, JUnit, environ 85\,\% de couverture. La même exigence de test s'applique au front : un écran non rejoué n'est pas fini.
+  \item Revues de code, \stack{Git}, \stack{CI/CD}, cérémonies agiles, critères d'acceptation avec les champions produit.
+\end{itemize}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- revues, contrats d'API}{Paris}
+\begin{itemize}
+  \item APIs \stack{C\# / .NET} consommées par les équipes produit. Revues, contrats stables, logs. Habitude de ne pas casser un écran en changeant une réponse.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll}{Mai 2024 -- août 2024}
+{Stagiaire --- logiciel au contact de l'utilisateur réel}{Montbonnot}
+\begin{itemize}
+  \item Prototypes successifs, essais avec l'utilisateur, correction des échecs observés. Latence réduite d'environ 40\,\%. Le retour terrain prime sur l'intention du développeur.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- API REST}{Yaoundé}
+\begin{itemize}
+  \item Équipe de quatre : Python / Django, API REST, Docker. Écrans d'exploitation branchés sur l'API.
+\end{itemize}
+
+\cvrole{LIG --- Grenoble}{Février 2025 -- mars 2025}
+{Stage --- scripts reproductibles}{Grenoble}
+\begin{itemize}
+  \item Migration de VM OpenStack. Essais rejouables, mesure, pas d'amélioration annoncée sans chiffre.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Arcane --- parcours clinique en deux temps}{2026}
+{\stack{Python, écrans guidés, exports}}{Prototype}
+\begin{itemize}
+  \item Parcours verrouillé : la première notation est finie avant l'affichage du raisonnement. Libellés stables, reprise de session, trois exports identifiés. Les limites d'accessibilité restantes sont écrites dans la documentation de reprise.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Test-Driven Development (LinkedIn, 2025). Programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Tutorat de mathématiques et préparation aux concours. Habitude d'accompagner quelqu'un sur une erreur concrète, puis de vérifier que la correction tient.
+
+\end{document}

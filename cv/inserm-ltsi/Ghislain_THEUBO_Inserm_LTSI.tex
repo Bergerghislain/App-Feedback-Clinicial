@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.4pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur d'études --- Python, logiciels d'analyse, interfaces}\\[3pt]
+  {\small Mobilité Rennes $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Diplôme d'ingénieur, Grenoble INP -- Ensimag $\cdot$ TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur en informatique et mathématiques appliquées (Ensimag). Je développe des logiciels \stack{Python} qui lisent des données, calculent un indicateur, affichent le résultat, et se rejouent.
+À l'Inria, j'ai traité des séries issues de capteurs : détection d'un événement, mesure de latence, essai sur le dispositif réel.
+À Gustave Roussy, j'ai livré un logiciel de données cliniques et une interface utilisée par des médecins.
+Je veux mettre cette façon de faire sur les deux outils du projet Galvani : connectivité entre électrodes, détection d'événements épileptiformes, à partir du code déjà là, avec une interface pour que le résultat se montre et se discute.
+
+\section{Compétences}
+\small
+\textbf{Python :} modules d'analyse, lecture et représentation de séries, scripts reproductibles, parallélisation simple quand le temps de calcul devient le sujet.\\[1pt]
+\textbf{Interfaces :} \stack{PyQt}, parcours guidé, exports que quelqu'un d'autre peut rouvrir.\\[1pt]
+\textbf{Signaux :} détection d'événements sur une série capteur, mesure avant / après, comparaison d'une grandeur dans le temps. Pas encore d'EEG clinique : c'est le geste que je viens apprendre sur vos enregistrements.\\[1pt]
+\textbf{Logiciel :} Git, Linux, tests sur les cas limites, documentation courte de reprise.\\[1pt]
+\textbf{Travail :} équipe mixte, présentation d'un résultat avec sa limite, initiative sur le découpage d'un module.
+
+\section{Expérience}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- Python, séries capteurs, détection d'événements}{Montbonnot}
+\begin{itemize}
+  \item Logiciel de contrôle d'un fauteuil à assistance électrique. Les capteurs de distance produisent une série. Le logiciel doit décider, assez vite, s'il faut arrêter.
+  \item J'ai repris les modules en \stack{C / FreeRTOS} et \stack{Python}. La latence de commande a baissé d'environ 40\,\%. L'arrêt sur obstacle a été vérifié sur le fauteuil, pas seulement sur un fichier.
+  \item Chaque version a été rejouée. Un changement qui améliorait le chiffre et dégradait le comportement réel a été retiré. Le code est open source, avec de quoi refaire l'essai.
+  \item Le travail s'est fait avec les utilisateurs du dispositif : prototype, essai, correction. C'est la même boucle que je vois pour un outil d'inspection d'EEG, où le quantitatif aide l'œil sans le remplacer.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, données cliniques, interface}{Paris / Saclay}
+\begin{itemize}
+  \item Logiciel de données de recherche clinique en \stack{Python}, base relationnelle, droits d'accès, journalisation. Les cliniciens s'en sont servis, le logiciel n'est pas resté une maquette.
+  \item J'ai traduit un besoin flou (comparer deux conclusions, garder une trace) en écrans, en exports et en règles. Les fichiers de sortie portent le patient, le lot et l'heure.
+  \item Environ 30\,\% de gain sur les lectures SQL les plus utilisées. Tests, \stack{Git}, Linux, image Docker. Documentation de ce que le logiciel mesure et de ce qu'il ne mesure pas.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Arcane --- interface d'évaluation pour des cliniciens}{2026}
+{\stack{Python, PyQt, protocole en deux temps, exports}}{Prototype de terrain}
+\begin{itemize}
+  \item Interface graphique. Première étape : noter une conclusion sans voir le raisonnement. Seconde étape : noter le raisonnement. Le logiciel empêche d'inverser l'ordre, reprend la session, et écrit trois CSV.
+  \item Le médecin voit un résultat, le fichier reste exploitable, la limite de l'outil est écrite. Les données patients sont dans une archive chiffrée, extraite le temps de la session puis effacée.
+  \item L'exécutable part avec une notice courte : ce qu'on ouvre, ce qu'on ne doit pas modifier à la main, comment relire les CSV. C'est le niveau de finition que je viserai pour un outil de connectivité ou de détection : le calcul d'un côté, l'écran de l'autre, le fichier au milieu.
+\end{itemize}
+
+\cvrole{Détection d'événements sur une série}{Projet personnel, à partir des essais Inria}
+{\stack{Python, seuils, latence, figures}}{Rejouable}
+\begin{itemize}
+  \item Script \stack{Python} qui charge une série, marque les événements au-dessus d'un seuil, mesure le délai entre l'événement et la décision, et sauve la figure et le tableau. Le seuil et la fenêtre sont des paramètres, pas des constantes cachées.
+  \item Un second script compare deux fenêtres de la même série : nombre d'événements, délai médian, écart. La sortie est un tableau et une figure, pour qu'on voie le changement sans relire le code.
+  \item Quand la série s'allonge, le calcul est découpé par fenêtres indépendantes. Je n'ai pas encore porté ça sur GPU. Le découpage est prêt pour l'être si le temps de calcul des EEG le demande.
+  \item Au LTSI, je brancherai sur ce gabarit les fonctions déjà écrites : connectivité dans l'espace des électrodes, détection d'événements épileptiformes. Le code existant reste la référence. Le mien sert à l'emballer, le rejouer et le montrer.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, méthodes numériques, Linux. Travaux rendus sous Git. TOEIC 950/990.
+  \item Assez de mathématiques appliquées pour lire une méthode de traitement du signal, la coder, et dire où elle s'arrête. L'EEG clinique, je le prendrai avec l'équipe, pas dans un cours.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Diplôme d'ingénieur, pas un master raccourci.
+\end{itemize}
+
+\section{Langues et transmission}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990. Je lis un article de méthode et je présente un résultat à l'oral, avec la figure et la limite.\\[1pt]
+Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes. J'explique un calcul, je laisse la personne le refaire, je réécris ce qui n'est pas passé.
+
+\end{document}

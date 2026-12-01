@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur web TypeScript --- applications métier, médical, qualité}\\[3pt]
+  {\small Paris 17e $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (informatique et mathématiques appliquées, Bac+5).
+Je recueille un besoin avec les utilisateurs, je le tranche, je prototype, puis j'industrialise fonctionnalité par fonctionnalité.
+À Gustave Roussy, j'ai construit une application de données cliniques : interface \stack{TypeScript / React}, services \stack{Python}, \stack{PostgreSQL}, contrôle d'accès, journalisation et critères d'acceptation écrits avant le code.
+Chez Dassault Systèmes, j'ai réécrit un module produit en architecture \stack{Spring MVC}, avec \stack{TDD}, environ 85\,\% de couverture et une chaîne d'intégration continue.
+Je travaille sous Linux, avec Git, Docker et des pipelines d'intégration (GitHub Actions, même discipline qu'une chaîne \stack{GitLab CI} : build, tests, image).
+Je cherche un CDI de développeur web à Paris, sur des applications médicales, là où la norme et le dialogue avec le métier comptent autant que le framework.
+
+\section{Compétences}
+\small
+\textbf{Web :} TypeScript, JavaScript, React, architecture MVC, séparation modèle / vue / services, prototypage puis intégration dans l'existant, HTML/CSS.\\[1pt]
+\textbf{Qualité et usine logicielle :} Git, GitLab CI, GitHub Actions, Linux, UNIX, Docker, tests unitaires et d'intégration, analyse de risques, revues de code, livraison incrémentale.\\[1pt]
+\textbf{Back et données :} Python, FastAPI, API REST, PostgreSQL, SQL, Java 17, Spring Boot, Spring MVC, JPA, Hibernate.\\[1pt]
+\textbf{Métier médical :} recueil du besoin auprès de cliniciens, formalisation, arbitrage, traçabilité, contrôle d'accès, données sensibles, documentation de reprise.\\[1pt]
+\textbf{Autres :} C\# / .NET, Agile, Claude et Cursor pour accélérer un brouillon, jamais pour signer un diff non relu.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Développeur applicatif (CDD) --- application clinique, TypeScript, qualité}{Paris / Saclay}
+\begin{itemize}
+  \item Recueil du besoin avec les cliniciens et les data scientists : cadrage, arbitrages, fonctionnalités documentées, critères d'acceptation. Le périmètre a été écrit avant d'être codé.
+  \item Prototype fonctionnel, puis industrialisation : interface \stack{TypeScript / React} en séparation modèle, vue et services, branchée sur des API \stack{Python / FastAPI} et \stack{PostgreSQL}.
+  \item Livraison incrémentale, fonctionnalité par fonctionnalité. Authentification JWT, rôles, validation des entrées, pistes d'audit. Environnement clinique : une donnée exposée à tort est un incident, pas un détail.
+  \item Chaîne d'intégration : tests automatisés, \stack{Docker}, pipeline CI. Lectures SQL critiques environ 30\,\% plus rapides. Logs et health checks pour diagnostiquer sans improviser.
+  \item Protocole d'évaluation de conclusions d'IA en oncologie : comparaison aveugle, score, exports traçables. Documentation de passation pour une reprise sans l'auteur.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- MVC, normes de qualité, TDD}{Vélizy}
+\begin{itemize}
+  \item Réécriture du module Survey : analyse de l'existant, prototype du nouveau modèle, puis remplacement maintenable intégré à la plateforme.
+  \item \stack{Java 17 / Spring Boot}, architecture \stack{MVC}, Spring Data JPA, Hibernate. \stack{TDD}, JUnit, environ 85\,\% de couverture, environ 35\,\% de gain sur les chemins critiques.
+  \item Recueil du besoin avec les champions produit, priorisation MoSCoW, revues, \stack{Git} et \stack{CI/CD}. Analyse de risque avant d'élargir le périmètre. Livrable : code, tests, modèle documenté, historique propre.
+\end{itemize}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- qualité de livraison}{Paris}
+\begin{itemize}
+  \item Services \stack{C\# / .NET}, APIs, revues de code, livraison incrémentale, correction de dette. Usage de Claude et Cursor limité au brouillon : le diff est relu avant merge.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- projet Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- prototype, essais, Linux}{Montbonnot}
+\begin{itemize}
+  \item Prototypes successifs au contact de l'utilisateur, sous Linux, en \stack{C} et \stack{Python}. Chaque changement était rejoué sur le comportement réel avant d'être gardé. Latence réduite d'environ 40\,\%.
+\end{itemize}
+
+\cvrole{LIG --- Laboratoire d'informatique de Grenoble}{Février 2025 -- mars 2025}
+{Stage --- scripts, Linux, reproductibilité}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration de VM \stack{OpenStack} sur Grid'5000. Essais rejouables, mesure du compromis performance / disponibilité.
+\end{itemize}
+
+\cvrole{CAMTEL --- centre régional, Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- API, conteneurs}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc en équipe de quatre : \stack{Python}, \stack{API REST}, \stack{Docker}, Kubernetes. Baisse mesurée d'environ 20\,\% des coûts de maintenance.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Arcane --- évaluation de conclusions médicales}{2026}
+{\stack{Python, parcours en deux temps, exports, chiffrement AES}}{Prototype clinique}
+\begin{itemize}
+  \item Les cliniciens comparent à l'aveugle une conclusion d'IA et une conclusion de réunion, puis notent le raisonnement. Session reprise, trois CSV identifiés, archive chiffrée, exécutable sans manipulation technique. Les limites sont documentées.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique. Socle logiciel, données et systèmes. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Programming Foundations : Test-Driven Development (LinkedIn, 2025). Programmation orientée objet en Java (Coursera).
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Tutorat de préparation aux concours d'écoles d'ingénieurs, puis tutorat de mathématiques à l'Université Grenoble Alpes. Habitude d'expliquer un choix à quelqu'un qui n'écrit pas le code.
+
+\end{document}
