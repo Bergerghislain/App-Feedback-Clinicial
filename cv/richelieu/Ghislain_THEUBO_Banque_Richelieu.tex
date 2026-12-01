@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.4pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur data junior --- Python, SQL, pandas, contrôles}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990) $\cdot$ Diplôme d'ingénieur, Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (Bac+5). Première expérience en développement orienté données : à Gustave Roussy, j'ai écrit les traitements \stack{Python} et \stack{SQL} qui chargent, contrôlent et restituent des données sensibles.
+Je sais partir d'une règle de correspondance, l'implémenter, puis prouver par un contrôle que le volume en sortie est complet et cohérent avec la source.
+Je versionne avec \stack{Git}, je documente le traitement, et je fais relire le code. La discrétion a déjà été une contrainte réelle : données patients, exports tracés, rien qui sorte sans règle.
+
+\section{Compétences}
+\small
+\textbf{Données :} Python, pandas, SQL, PostgreSQL, fichiers CSV, contrôles d'exhaustivité et de cohérence, rapprochement source / cible.\\[1pt]
+\textbf{Ingénierie :} Git, revues de code, tests sur jeux fictifs, Linux, documentation du traitement.\\[1pt]
+\textbf{Qualité de migration :} compter les lignes, comparer les clés, isoler les rejets, réécrire le contrôle quand la règle métier change.\\[1pt]
+\textbf{Contexte :} travail en équipe projet, curiosité sur le métier, anglais professionnel pour lire une spécification.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, SQL, qualité des données}{Paris / Saclay}
+\begin{itemize}
+  \item Les cliniciens et les biostatisticiens décrivaient le besoin. Je le traduisais en tables, en requêtes et en critères : quelles lignes doivent entrer, lesquelles sont rejetées, quel export est le bon.
+  \item Traitements \stack{Python} et \stack{SQL} sur \stack{PostgreSQL}. Pour les lectures critiques, le temps a baissé d'environ 30\,\%. Chaque changement de requête a été rejoué sur un jeu de contrôle avant d'être gardé.
+  \item Contrôles concrets : effectifs par lot, clés manquantes, exports dont le nombre de lignes doit coller au filtre annoncé. Un écart arrêtait la livraison.
+  \item \stack{Git}, revues, pipeline d'intégration, documentation de passation. Les données étaient des données patients : rôles, journalisation, archive chiffrée. Le réflexe de ne rien sortir sans trace est déjà en place.
+  \item Manipulation tabulaire au quotidien, y compris avec \stack{pandas} pour préparer un fichier avant chargement et pour vérifier un écart sans ouvrir l'application.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- revues, tests, documentation}{Vélizy}
+\begin{itemize}
+  \item Module réécrit dans un produit déjà utilisé, en \stack{Java 17 / Spring Boot}. Pour ce poste, ce qui compte est la revue, le test, et le dossier que quelqu'un d'autre reprend.
+  \item \stack{TDD}, JUnit, couverture d'environ 85\,\%. Un écart se prouve par un cas qui échoue, puis par le cas qui passe. Environ 35\,\% de gain sur les chemins critiques, mesuré.
+  \item \stack{Git}, revues de code, règles de priorité écrites avec les référents. Dans une équipe de migration, je tiendrai la même barre : traitement documenté, contrôle rejoué, diff relu.
+\end{itemize}
+
+\cvrole{CAMTEL --- centre régional, Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- extraction, API, données d'exploitation}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc, en équipe de quatre. Les données d'équipement arrivaient de plusieurs sources. Il fallait les rapprocher, les exposer, et s'accorder avec l'exploitation sur le chiffre.
+  \item \stack{Python}, \stack{SQL}, API REST. Le suivi a montré environ 20\,\% de baisse des coûts de maintenance : l'intervention partait d'un signal consolidé.
+  \item Première pratique de la revue entre pairs et du dépôt \stack{Git}. Les règles de correspondance étaient écrites avec les gens qui connaissaient le parc.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Contrôles de rapprochement sur un jeu fictif}{Projet personnel}
+{\stack{Python, pandas, SQL, Git}}{Rejouable}
+\begin{itemize}
+  \item Deux fichiers sources fictifs et une cible. Un script \stack{pandas} normalise les colonnes, applique la table de correspondance, charge la cible, puis écrit un rapport : lignes lues, lignes chargées, clés absentes, doublons, sommes qui ne tombent pas juste.
+  \item Les rejets ne disparaissent pas. Ils sortent dans un fichier à part, avec la règle qui les a écartés. On peut compter : source = chargés + rejets + doublons retirés.
+  \item Le rapport est le livrable, pas seulement le chargement. Une règle qui change se voit dans \stack{Git}. Je relance le même jeu après chaque modification. C'est le geste que je veux faire sur les bascules, avec les procédures de revue du groupe.
+  \item Les jeux sont fictifs. Rien qui ressemble à un client, à un compte ou à un nom réel. Le réflexe de confidentialité est dans la façon de travailler, avant d'être dans un outil.
+\end{itemize}
+
+\cvrole{Arcane --- exports contrôlés}{2026}
+{\stack{Python, CSV identifiés, traçabilité}}{Prototype}
+\begin{itemize}
+  \item Trois exports CSV par session, avec identifiant, lot et horodatage. On peut rapprocher l'export de la saisie. Rien ne sort sans être rattaché à une session.
+  \item Les limites sont écrites. Ce prototype n'est pas un contrôle de migration bancaire. Il montre que je livre un fichier qu'on peut recoller à la source, et que je dis ce que le contrôle ne couvre pas.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Bases de données relationnelles, logiciel, rigueur de calcul. Travaux sous Git. TOEIC 950/990, anglais professionnel pour une spécification.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Bac+5. Première expérience de développement en stage, puis en CDD et en CDI court.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+J'explique un écart de données à quelqu'un qui n'écrit pas le script : le compte, la clé manquante, la règle. Ce qui ne doit pas sortir de l'équipe reste dans l'équipe.
+
+\end{document}

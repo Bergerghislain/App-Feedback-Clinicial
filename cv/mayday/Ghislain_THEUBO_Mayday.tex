@@ -1,0 +1,132 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Software Engineer --- TypeScript, React, qualité, produit IA}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Diplôme d'ingénieur, Grenoble INP -- Ensimag $\cdot$ TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur. Ce que je sais déjà faire, et que je peux raconter sans flou : prendre un besoin produit incomplet, le couper en critères, livrer, et laisser un code qu'une autre personne reprend.
+Neuf mois à Gustave Roussy sur une application \stack{TypeScript / React} utilisée par des médecins. Six mois chez Dassault Systèmes à réécrire un module avec une barre de tests tenue (environ 85\,\%). Trois mois chez Shift Technology à relire le code, y compris celui qu'un agent proposait, avant qu'il parte en revue.
+React et TypeScript sont en production. Vue.js, c'est le même écran réécrit en projet personnel, pour en parler sur du code. Le critère de fini, je l'écris et je le tiens sur ce dont je suis l'auteur.
+
+\section{Compétences}
+\small
+\textbf{TypeScript :} React en production, typage des réponses d'API, états de chargement et d'erreur, composants repris par quelqu'un d'autre que moi. Vue.js : le même parcours d'écran, en projet personnel.\\[1pt]
+\textbf{Qualité :} tests avant le correctif, revue de diff, définition écrite de ce qui est livré, documentation de reprise, logs et health checks. TDD pratiqué chez Dassault Systèmes.\\[1pt]
+\textbf{Produit :} critères d'acceptation avec les utilisateurs, alerte quand le périmètre menace le reste, mesure avant d'annoncer un gain.\\[1pt]
+\textbf{IA dans le flux :} Claude et Cursor. Impact réel : le brouillon va plus vite, la revue ne raccourcit pas. Je sais dire ce que l'outil accélère et ce qu'il rate.\\[1pt]
+\textbf{Back déjà livré :} Python / FastAPI, Java / Spring Boot, PostgreSQL, Docker, Git, CI.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- TypeScript, React, ownership du livrable}{Paris / Saclay}
+\begin{itemize}
+  \item Le besoin de départ était flou : comparer deux conclusions, garder une trace, ne pas mélanger les droits. Je l'ai structuré en écrans, en règles et en fichiers de sortie, sans attendre une spécification parfaite.
+  \item Interface \stack{React / TypeScript} sur une API \stack{Python}. Les médecins s'en sont servis pour de vraies séances. Un retour d'usage qui contredisait le cahier a fait réécrire l'écran, pas l'inverse.
+  \item Qualité tenue sur le périmètre : tests des exports, journalisation, health checks, documentation de passation. Environ 30\,\% de gain sur les lectures critiques, mesuré avant d'être annoncé.
+  \item J'étais le dernier regard sur ce code. Personne d'autre ne le poussait à ma place. Quand je suis parti, le dossier permettait la reprise.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- tests, revue, module repris}{Vélizy}
+\begin{itemize}
+  \item Module réécrit dans un produit déjà en service. \stack{Java 17 / Spring Boot}. \stack{TDD}, JUnit, couverture d'environ 85\,\%. Environ 35\,\% sur les chemins critiques.
+  \item La définition de \og\ fini\fg{} était écrite : tests verts, modèle documenté, revue passée, pas de régression sur le reste. J'ai challengé un élargissement de périmètre qui aurait cassé cette barre.
+  \item Revues reçues et rendues. Le code a été gardé par l'équipe. C'est le niveau de quality gate que je sais tenir sur mon propre diff, pas encore sur toute une squad.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- revue, agents de code, services}{Paris}
+\begin{itemize}
+  \item Services de plateforme, contrats d'API, corrections quand le service ne tenait pas. Claude et Cursor dans la boucle.
+  \item Impact sur le flux : moins de temps sur le premier jet, autant de temps sur la relecture. Un diff que je ne comprenais pas ne partait pas. Je peux en parler avec des exemples, pas avec un slogan.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Écran Vue sur la même API que la console React}{Projet personnel}
+{\stack{Vue.js, TypeScript}}{Projet personnel}
+\begin{itemize}
+  \item Même liste, même détail, même formulaire, réécrits en Vue pour voir où le modèle (réactivité, composants, appels) diffère de React. Je connais les frictions que j'ai rencontrées : où l'état vit, comment un appel HTTP en cours ne laisse pas l'écran mentir, comment un champ se type.
+  \item Je ne connais pas encore les frictions d'une codebase Mayday de plusieurs années. Le projet sert à ce que l'entretien parte d'un code que j'ai écrit.
+\end{itemize}
+
+\cvrole{Agent documentaire --- produit IA, avec sa limite}{Projet personnel}
+{\stack{Python, FastAPI, RAG, évaluation}}{Prototype}
+\begin{itemize}
+  \item Réponse citée, refus si le passage ne porte pas la question, jeu d'évaluation rejoué, logs. J'ai un avis écrit sur ce que \og\ la réponse est bonne\fg{} veut dire : citation juste, refus honnête, score stable quand on change le prompt.
+  \item Claude et Cursor m'ont aidé à écrire le brouillon. La barre de fini est restée la mienne : le jeu d'évaluation passe, le refus est testé, le diff est lu. C'est l'impact réel sur mon flux, pas une ligne d'outils.
+\end{itemize}
+
+\cvrole{Arcane --- critère de fini tenu par le logiciel}{2026}
+{\stack{Python, PyQt, protocole}}{Utilisé par des cliniciens}
+\begin{itemize}
+  \item Le fini n'était pas \og\ l'écran s'affiche\fg{}. C'était : ordre verrouillé, session reprise, trois CSV identifiés, archive chiffrée. Les médecins ont terminé des séances. La documentation dit ce qui manque encore, dont les tests automatiques.
+  \item Cette barre, je l'ai tenue sur mon périmètre, avec des médecins qui finissaient la séance sans moi. Le mentorat quotidien d'une squad viendra de ces critères écrits, pas d'un titre que je n'ai pas eu.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, exigence de preuve. Certification LinkedIn, TDD, 2025. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+J'explique un désaccord technique à quelqu'un qui ne code pas : le risque, le critère, la conséquence si on livre quand même.
+
+\end{document}

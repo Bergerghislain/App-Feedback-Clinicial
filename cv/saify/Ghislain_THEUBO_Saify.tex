@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur IA junior --- Python, agents, RAG, industrialisation}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Diplôme d'ingénieur, Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur. Une réalisation aboutie en IA générative : un assistant documentaire qui cite ses sources, refuse quand le contexte ne porte pas la réponse, et se réévalue sur un jeu fixe avant qu'on change le prompt.
+À côté, neuf mois d'application de données sensibles (Gustave Roussy) et six mois de module Java testé et repris par une équipe (Dassault Systèmes). Trois mois chez Shift Technology à faire relire, par moi, le code qu'un agent proposait.
+Je ne viens pas de la finance. Je viens de contextes où une sortie fausse a un coût, où l'on trace qui a exporté quoi, et où l'on ne livre pas une démo. Le vocabulaire de marché, je le prendrai sur les missions.
+
+\section{Compétences}
+\small
+\textbf{Logiciel :} Python, TypeScript, Java, API REST, tests, Git, Docker, CI. PostgreSQL. C\# / .NET sur une mission courte.\\[1pt]
+\textbf{IA générative :} LLM, RAG, embeddings, outils branchés sur le modèle, boucle d'agent, évaluation sur un jeu de questions, refus explicite. Protocole d'outils de type MCP, en prototype.\\[1pt]
+\textbf{Assistants de code :} Claude et Cursor tous les jours. Générer, relire, tester, refactorer. Le merge reste le mien.\\[1pt]
+\textbf{Données hétérogènes :} CSV, exports datés, SQL, pandas. Je n'ai pas encore repris un classeur VBA de trésorerie. Le geste de partir d'un fichier sale et d'en sortir un contrôle, oui.\\[1pt]
+\textbf{Fiabilité :} logs, health checks, journalisation, confidentialité des exports, documentation de ce que le système ne garantit pas.
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, évaluation, données sensibles}{Paris / Saclay}
+\begin{itemize}
+  \item Application \stack{Python / FastAPI}, PostgreSQL, interface TypeScript. Les utilisateurs sont des médecins. Une mauvaise restitution se voit tout de suite.
+  \item Évaluation d'une sortie de modèle : le clinicien note d'abord sans savoir d'où vient la conclusion, puis note le raisonnement. Exports datés, recomptables. On ne déclare pas qu'un modèle \og\ marche\fg{} sur une démo.
+  \item Droits, journal, archives chiffrées. Environ 30\,\% de gain sur les lectures critiques. \stack{Docker}, CI, health checks. La documentation dit les limites.
+  \item Fichiers réels, pas seulement des tables propres : exports CSV, lots, identifiants à ne pas mélanger. Structurer avant de calculer.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- agents de code, revue, services}{Paris}
+\begin{itemize}
+  \item Services de plateforme en \stack{C\# / .NET}. Claude et Cursor pour proposer un correctif, jamais pour le pousser tel quel.
+  \item Relecture du diff, tests, refus de ce que je ne saurais pas défendre. C'est exactement la pratique demandée : aller plus vite sans baisser l'exigence, et faire progresser l'équipe en montrant le critère, pas le raccourci.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, livraison}{Vélizy}
+\begin{itemize}
+  \item Module \stack{Java 17 / Spring Boot} intégré à un produit existant. TDD, JUnit, environ 85\,\% de couverture, environ 35\,\% de gain mesuré sur les chemins critiques.
+  \item Découpage avec les référents, alerte quand le périmètre glissait, dossier de reprise. Le prototype a été fiabilisé jusqu'à ce que l'équipe le garde.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Agent documentaire}{Projet personnel, réalisation aboutie en local}
+{\stack{Python, FastAPI, RAG, outils, évaluation, Docker}}{Prototype}
+\begin{itemize}
+  \item Corpus découpé, recherche, réponse qui cite les extraits. Si le passage ne contient pas la réponse, l'agent le dit au lieu d'inventer. Les prompts sont dans \stack{Git}.
+  \item Outils : recherche, extraction. Boucle planifier, retrouver, répondre. Un connecteur d'outils au sens MCP, sur des fonctions locales, pas sur le système d'information d'une banque.
+  \item Les fichiers d'entrée sont hétérogènes : texte, CSV, extraits. Le script les normalise avant l'index. C'est le même premier geste que reprendre un classeur, un XML ou un export, avant de demander à un agent d'en parler.
+  \item Jeu d'évaluation rejoué avant un changement de prompt ou de modèle. API conteneurisée, logs (question, passages, réponse). Je peux le dessiner et le faire tourner. Je ne prétends pas qu'il est en production chez un client.
+  \item Limites que je sais énoncer : retrieval incomplet, citation hors sujet, coût, et le fait qu'un score sur mon jeu n'est pas un score métier. En finance, j'ajouterai la traçabilité et la confidentialité que le contexte impose, avec l'équipe.
+\end{itemize}
+
+\cvrole{Arcane --- mesure avant industrialisation}{2026}
+{\stack{Python, PyQt, protocole, CSV}}{Utilisé par des cliniciens}
+\begin{itemize}
+  \item Deux temps de notation, session reprise, trois CSV identifiés. Archive chiffrée, extraction temporaire. Le protocole a été tenu par le logiciel, pas par la bonne volonté de l'évaluateur.
+  \item Quelqu'un d'autre que moi termine la séance, et le fichier se rapproche de ce qui a été saisi. C'est le passage que je vise sur une mission : prototyper, fiabiliser, puis laisser un outil qu'une équipe ouvre le matin.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Logiciel, données, méthodes. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Bac+5.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Je parle avec un métier dès que le processus est écrit : entrées, sorties, ce qui ne doit pas fuir. Le vocabulaire financier, je l'apprends sur la mission. L'exigence sur le code, elle est déjà là.
+
+\end{document}

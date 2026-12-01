@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.4pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur fullstack --- cahier des charges, web, SQL, intégration}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Diplôme d'ingénieur, Grenoble INP -- Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur. J'aime partir du métier : écrire avec l'utilisateur ce qu'il faut livrer, développer sur des briques déjà là, puis intégrer le résultat dans un logiciel que d'autres équipes utilisent déjà.
+Chez Dassault Systèmes, le module a été réécrit à l'intérieur de 3DEXPERIENCE. À Gustave Roussy, l'application a été spécifiée avec des cliniciens, développée, puis utilisée.
+Côté web : \stack{JavaScript / TypeScript}, \stack{CSS}, \stack{SQL}, API. \stack{Angular} est un projet personnel, branché sur une API déjà écrite. Je lis un existant, je branche un composant, je documente l'intégration.
+
+\section{Compétences}
+\small
+\textbf{Web :} JavaScript, TypeScript, CSS, HTML, React en production, Angular en projet personnel, API HTTP.\\[1pt]
+\textbf{Données :} SQL, PostgreSQL, modèle relationnel, requêtes de contrôle.\\[1pt]
+\textbf{Intégration :} lire un logiciel existant, réutiliser ses services, écrire le point de branchement, tester la non-régression, livrer un dossier de reprise.\\[1pt]
+\textbf{Métier :} cahier des charges fonctionnel et technique, critères d'acceptation, allers-retours avec l'utilisateur, curiosité pour le vocabulaire du domaine.\\[1pt]
+\textbf{Objet :} Java, Spring Boot, C\# / .NET sur une période courte (Shift Technology). Git, Linux, Docker.
+
+\section{Expérience}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- intégration dans un logiciel existant}{Vélizy}
+\begin{itemize}
+  \item Le besoin n'était pas une application neuve. C'était un module à reprendre dans un produit déjà installé, avec des utilisateurs et un historique.
+  \item J'ai écrit avec les référents ce qui devait changer et ce qui devait rester. Priorisation MoSCoW. Le cahier tenait en critères testables, pas en intentions.
+  \item Développement \stack{Java 17 / Spring Boot} sur les composants du produit : modèle, persistance JPA, services, API. Environ 35\,\% de gain sur les chemins critiques.
+  \item Tests JUnit, couverture d'environ 85\,\%, pour ne pas casser le reste en intégrant le module. Dossier de reprise, \stack{Git}, revues. L'équipe a récupéré le code.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- spécification, web, SQL}{Paris / Saclay}
+\begin{itemize}
+  \item Les cliniciens décrivaient un usage. Je rédigeais le périmètre : écrans, données, droits, exports. On ne développait pas une idée tant que le critère d'acceptation n'était pas écrit.
+  \item Application web : API, \stack{SQL / PostgreSQL}, interface \stack{React / TypeScript}, \stack{CSS} soigné pour un usage quotidien, pas une maquette. Les lectures critiques ont gagné environ 30\,\%.
+  \item Intégration dans le travail réel du service : rôles, journal, health checks, documentation. Les médecins ont fait leurs séances dessus. Les retours d'usage ont corrigé le cahier, puis le code.
+\end{itemize}
+
+\cvrole{CAMTEL --- Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire --- application web, SQL, besoin d'exploitation}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc, équipe de quatre. Le besoin venait des gens qui font les tournées, pas d'un document abstrait.
+  \item \stack{Python}, pages web, \stack{SQL}, API. Les données de plusieurs sources ont été rapprochées. Le suivi a montré environ 20\,\% de baisse des coûts de maintenance, parce que l'intervention partait d'un signal consolidé.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Console Angular --- composant sur une API existante}{Projet personnel}
+{\stack{Angular, TypeScript, CSS, HTTP}}{À montrer}
+\begin{itemize}
+  \item Liste, détail, formulaire, feuilles de style, appels vers une API déjà écrite. Le projet sert à intégrer un écran neuf sans réécrire le back. Gestion de l'erreur, du chargement, et d'un rôle manquant.
+  \item Le \stack{CSS} est celui d'un usage quotidien : libellés, contrastes, états désactivés. Le \stack{JavaScript} parle à l'API. Le \stack{SQL} reste derrière, dans les requêtes que l'écran ne réécrit pas.
+  \item C'est le geste de développer avec des composants existants, à petite échelle : un écran neuf, une API déjà là, un rôle manquant qui bloque l'accès.
+\end{itemize}
+
+\cvrole{Arcane --- du besoin clinicien au fichier livré}{2026}
+{\stack{Python, PyQt, cahier de protocole, exports}}{Prototype utilisé}
+\begin{itemize}
+  \item Le protocole a été écrit avec les médecins avant l'interface : deux temps de notation, pas de retour en arrière, trois fichiers de sortie. L'interface ne fait que tenir cette règle.
+  \item Livrable utilisable sans installation complexe, notice de ce que l'outil ne couvre pas. Exemple d'intégration d'un petit logiciel dans une pratique déjà là : on ne remplace pas la réunion, on lui ajoute un fichier qu'elle peut relire.
+  \item Le cahier tient en une page. Chaque ligne est un critère. Si l'écran permet de sauter une étape, le logiciel est faux, même s'il est joli.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Programmation objet, bases de données, logiciel, Linux. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Bac+5. Débutant accepté sur le poste : je découvre le logiciel BASSETTI chez le client, je ne prétends pas l'avoir déjà intégré.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Je m'assois avec l'utilisateur, je reformule le besoin en critères, et je reviens avec un écran branché sur ce qui existe déjà.
+
+\end{document}
