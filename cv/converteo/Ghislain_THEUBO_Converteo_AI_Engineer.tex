@@ -1,0 +1,157 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0.7pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\vspace{5pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \vspace{3.2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} AI Engineer --- Python, IA générative, agents, software engineering}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ hybride $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ \href{https://github.com/Bergerghislain}{github.com/Bergerghislain}
+  $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag (informatique et mathématiques appliquées, Bac+5).
+Je construis des logiciels Python qui dépassent le stade du notebook : APIs REST, tests, intégration continue, Docker, et mise à disposition d'utilisateurs métier.
+À Gustave Roussy, j'ai porté une plateforme de données cliniques sensibles et un protocole d'évaluation de conclusions d'IA générative (comparaison aveugle, scoring du raisonnement, traçabilité).
+Chez Dassault Systèmes, j'ai réécrit un module produit de bout en bout (Java, TDD, environ 85\,\% de couverture, environ 35\,\% de gain de performance).
+J'utilise des LLM au quotidien --- prompting, plans, relecture des sorties --- et j'ai prototypé des chaînes RAG et des agents outillés (LangChain, base vectorielle, jeux d'évaluation) pour ne promouvoir une réponse que lorsqu'elle tient face à un contrôle.
+Je cherche un CDI d'AI Engineer à Paris, en squad agile, pour industrialiser des architectures RAG et multi-agents fiables, avec le mentoring de seniors et une exigence de mise en production.
+
+\section{Compétences}
+\small
+\textbf{Python et software engineering :} Python, FastAPI, API REST, PostgreSQL, SQL, clean code, TDD, tests unitaires et d'intégration, Git, revues de code, Docker, CI/CD, GitHub Actions.\\[1pt]
+\textbf{IA générative et agentique :} prompting, LLM (Claude, OpenAI, Mistral, Anthropic), RAG, retrieval, bases vectorielles, agents, tool-calling, LangChain, LlamaIndex, CrewAI, protocole MCP, évaluation des réponses, anti-hallucination, jeux de non-régression.\\[1pt]
+\textbf{LLMOps et run :} observabilité, logs structurés, traces, métriques de fiabilité, versionnage de prompts, passage du prototype au service déployable, prise en main LangSmith.\\[1pt]
+\textbf{Cloud et autres langages :} Azure (Cosmos DB, Service Bus), Docker ; curiosité GCP (approche priorisée). Java 17, Spring Boot, C\# / .NET, microservices, Linux.\\[1pt]
+\textbf{Produit :} agile, squad, traduction de cas d'usage métier, collaboration avec des profils non techniques (cliniciens, champions produit), documentation, humilité et vitesse d'apprentissage.
+
+\section{Expérience}
+
+\cvrole{Shift Technology --- ingénierie plateforme}{Septembre 2026 -- novembre 2026}
+{Software Engineer (CDI) --- services cloud, APIs, fiabilité}{Paris}
+\begin{itemize}
+  \item Services de plateforme consommés par les équipes produit d'un éditeur InsurTech dont les produits reposent sur des agents d'IA (détection de fraude, traitement de dossiers). Composants \stack{C\# / .NET}, APIs à fort trafic, \stack{Azure} (Cosmos DB, Service Bus), configurations d'infrastructure avec \stack{Terraform}.
+  \item Pratiques de production : discussions de design, revues de code, livraison incrémentale, surveillance du comportement réel, correction et réduction de dette. Collaboration quotidienne produit / engineering.
+  \item Usage quotidien de LLM (Claude, Cursor) comme outil d'ingénierie : plan, brouillon de correctif et de tests, puis relecture ligne à ligne, cas limites, et merge seulement lorsque j'assume le diff. Le modèle accélère ; il ne signe pas à ma place.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- laboratoire MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Software Engineer (CDD) --- Python, plateformes data, évaluation d'IA}{Paris / Saclay}
+\begin{itemize}
+  \item Prise en charge de bout en bout d'une plateforme de données de recherche clinique : services \stack{Python / FastAPI}, \stack{PostgreSQL}, interface React. Authentification JWT, contrôle d'accès par rôles (RBAC), validation des entrées, journalisation et pistes d'audit sur données sensibles.
+  \item Traduction de besoins métier ambigus, portés par des cliniciens et des data scientists, en périmètre, critères d'acceptation et APIs REST documentées. Rythme de squad : cadrage, livraisons incrémentales, adoption réelle de l'outil plutôt qu'un démonstrateur abandonné.
+  \item Modélisation SQL et tuning des lectures critiques (environ 30\,\% plus rapides), avec tests automatisés et livraison via \stack{Docker} et \stack{GitHub Actions}. Logs structurés et checks de santé pour diagnostiquer un service sans se limiter au notebook.
+  \item Mise en place du protocole d'évaluation des sorties d'IA générative utilisées en contexte oncologique : comparaison aveugle entre conclusion IA et conclusion de référence humaine (RCP), score structuré, puis notation du raisonnement. Exports traçables pour mesurer la fiabilité avant tout usage décisionnel.
+  \item Documentation de passation (flux de données, exploitation, limites connues) pour qu'une autre équipe reprenne le système sans dépendre de la personne qui l'a écrit. Health checks, logs et critères d'acceptation font partie du livrable, au même titre que le code.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym, R\&D}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- réécriture produit, qualité, TDD}{Vélizy}
+\begin{itemize}
+  \item Réécriture complète du module Survey historique de la plateforme collaborative 3DSwym : analyse de l'existant, nouveau modèle de données, conception, développement et livraison d'un remplaçant maintenable.
+  \item Backend \stack{Java 17 / Spring Boot} (MVC, Spring Data JPA, Hibernate), patterns de conception pour découper le module, \stack{TDD} avec JUnit. Environ 85\,\% de couverture et environ 35\,\% de gain sur les chemins critiques, mesurés avant d'annoncer le résultat.
+  \item Travail en agile avec les \og champions \fg{} produit : recueil du besoin, benchmark, priorisation MoSCoW, cérémonies, revues de code, \stack{Git} et pratiques de \stack{CI/CD}. Le critère de fin n'était pas la démo, mais un socle que les équipes 3DSwym peuvent faire évoluer.
+  \item Livrable transmis aux équipes 3DSwym : fonctionnalités cœur, modèle de données documenté, suite de tests et historique Git propre, pour une reprise sans repasser par l'auteur du module.
+\end{itemize}
+
+\cvrole{LIG --- Laboratoire d'informatique de Grenoble}{Février 2025 -- mars 2025}
+{Stage cloud --- migration de machines virtuelles}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration de VM \stack{OpenStack} sur Grid'5000, sous la supervision d'Alain Tchana. Mesure du compromis performance / disponibilité pour les applications hébergées, et automatisation pour rejouer les essais. Première pratique d'infrastructure cloud, prolongée depuis sur Azure et, en cible, sur GCP.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- projet Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire de recherche --- systèmes, validation terrain, Python}{Montbonnot}
+\begin{itemize}
+  \item Refonte de modules de contrôle en \stack{C / FreeRTOS} et \stack{Python} pour un fauteuil roulant à assistance électrique, avec capteurs de distance et communication bas débit. Architecture recentrée, latence de commande réduite d'environ 40\,\%, arrêt automatique sur obstacle.
+  \item Démarche agile au contact de l'utilisateur final : prototypes successifs, tests en conditions réelles, analyse des échecs, documentation et publication open source. Chaque changement était rejoué sur le comportement réel du fauteuil avant d'être gardé.
+\end{itemize}
+
+\cvrole{CAMTEL --- centre régional, Yaoundé}{Juin 2023 -- septembre 2023}
+{Stagiaire ingénieur logiciel --- Python, API, microservices}{Yaoundé}
+\begin{itemize}
+  \item Application de gestion de parc, en équipe de quatre : \stack{Python / Django}, \stack{API REST}, architecture \stack{microservices}, \stack{Docker} et Kubernetes. Supervision du parc, traitement des données d'équipement et algorithmes de maintenance prévisionnelle branchés sur l'API.
+  \item Résultat suivi avec les équipes d'exploitation : visibilité temps réel sur le parc et baisse mesurée d'environ 20\,\% des coûts de maintenance, par des interventions déclenchées sur signal plutôt qu'en systématique.
+\end{itemize}
+
+\section{Projets --- IA générative, RAG et agents}
+
+\cvrole{Arcane --- évaluation clinique de conclusions d'IA générative}{2026}
+{\stack{Python, PyQt, chiffrement AES, exports structurés, protocole d'éval}}{Prototype terrain}
+\begin{itemize}
+  \item Application utilisée par des cliniciens pour juger, sans savoir laquelle est laquelle, une conclusion produite par un LLM et une conclusion de réunion de concertation (RCP), puis pour noter le raisonnement de l'IA (questions fermées et commentaire).
+  \item Le protocole verrouille la première notation avant d'afficher le raisonnement, reprend la session, et produit trois exports CSV identifiés (patient, lot, horodatage) exploitables pour une analyse de fiabilité. Données patients dans une archive chiffrée, extraction temporaire nettoyée à la fermeture, exécutable packagé pour un usage sans manipulation technique.
+  \item C'est mon équivalent d'un harness d'évaluation LLM : séparer la qualité de la réponse, la qualité du raisonnement, et le biais de l'évaluateur. Les limites sont assumées (pas encore de service central ni de batterie de tests automatiques) et écrites dans la documentation de reprise.
+\end{itemize}
+
+\cvrole{Agent documentaire --- RAG, outils et non-régression}{Projet personnel}
+{\stack{Python, LangChain, base vectorielle, FastAPI, prompts versionnés}}{Portfolio}
+\begin{itemize}
+  \item Chaîne RAG sur un corpus documentaire : découpage, embeddings, retrieval, réponse ancrée avec extraits cités, et refus explicite lorsque le contexte ne porte pas la question. Le but est de couper l'hallucination avant de soigner le style.
+  \item Agent outillé au-dessus du retrieval : outils (recherche structurée, extraction de champs, synthèse) branchés sur le modèle d'un protocole d'outils type MCP, dans une boucle planifier / retrouver / répondre. Contrats d'entrée-sortie explicites, prompts versionnés, jeu de cas rejoué avant d'accepter un changement de prompt ou de modèle (Claude, Mistral, OpenAI).
+  \item Le même flux est exposé derrière une API FastAPI conteneurisée, avec logs de la requête, des passages retrouvés et de la réponse. C'est le passage que je veux renforcer en squad : observabilité, évaluation, et packaging réutilisable, plutôt qu'un script local.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées, systèmes d'information et génie logiciel}{Grenoble}
+\begin{itemize}
+  \item Grande école d'informatique et de mathématiques appliquées. Socle logiciel, données et systèmes, sur lequel je branche maintenant l'ingénierie des LLM. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\vspace{3pt}
+\small
+\textbf{Certifications.} Programming Foundations : Test-Driven Development (LinkedIn, 2025). Primerli, fondations du secteur assurance (2025). Initiation et programmation orientée objet en Java (Coursera).
+
+\section{Langues et autres}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Quatre ans de tutorat de préparation aux concours d'écoles d'ingénieurs, puis tutorat de mathématiques à l'Université Grenoble Alpes. Habitude d'expliquer, de me faire corriger, et d'avancer vite une fois le niveau de l'équipe posé.
+
+\end{document}
