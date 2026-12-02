@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\renewcommand{\baselinestretch}{1.14}
+
+\makeatletter
+\setlist[itemize]{%
+  leftmargin=1.15em,
+  topsep=1pt,
+  itemsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt,
+  before={\interlinepenalty=10000 \clubpenalty=10000 \widowpenalty=10000 \@beginparpenalty=10000}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{7\baselineskip}%
+  \vspace{5pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  \nopagebreak
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \nopagebreak
+  \vspace{1.5pt}%
+}
+
+\newcommand{\skill}[2]{%
+  \vspace{1.2pt}%
+  {\textbf{\color{accent}#1}}\ #2\par
+}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur C\# / .NET}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+De septembre à novembre 2026, j'ai modifié des services C\# / .NET déjà appelés par d'autres équipes : contrat, tests, Git, revue. L'intégration continue que j'ai fait tourner est GitHub Actions, avec Docker.
+J'ai lu et retouché des configurations Terraform autour d'Azure, sans en tenir l'administration. Le SQL que j'ai mesuré est PostgreSQL. Ensimag, 2025. Anglais professionnel, TOEIC 950/990.
+
+\section{Compétences}
+\small
+\skill{Back-end.}{C\#, .NET, API REST. Le contrat et les appelants sont lus avant la modification. Les tests sont relus avant la revue.}
+\skill{Données.}{SQL, PostgreSQL. Lectures critiques environ 30\,\% plus rapides, mesurées sur les mêmes requêtes.}
+\skill{Dépôt.}{Git, GitHub Actions, Docker. Azure lu sur des configurations Terraform, petites modifications, sans administration de la plateforme.}
+\skill{Langues.}{Français natif. Anglais professionnel, TOEIC 950/990. Espagnol intermédiaire. Revue et agile sur un module repris par l'équipe.}
+
+\section{Expériences}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Ingénieur logiciel (CDI) --- services C\# / .NET}{Paris}
+\begin{itemize}
+  \item Services C\# / .NET déjà appelés par d'autres équipes. Modifier une méthode commençait par trois lectures : l'appelant, le contrat d'API, les traces. Les traces montraient l'entrée reçue, la sortie obtenue et l'endroit de la divergence. Le correctif partait de là.
+  \item Le correctif partait d'un cas reproduit. Cursor et Claude écrivaient le premier jet et des tests. Venait ensuite la relecture du diff, les tests, puis la revue. Un changement plus large que le bug était ramené au périmètre du cas.
+  \item La documentation du cas restait avec le correctif. Autour de ces services, j'ai lu des configurations Terraform qui décrivaient Azure, et j'y ai fait de petites modifications. Je n'en étais pas l'administrateur.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- API, PostgreSQL, GitHub Actions}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Services Python / FastAPI, base PostgreSQL, API REST. Écrans React / TypeScript pour la liste, le détail, le formulaire, le chargement, l'erreur et le rôle manquant.
+  \item JWT, renouvellement de session, rôles et journal d'accès. Les exports donnaient l'effectif, les clés et le filtre. pandas recomptait un export sans rouvrir l'écran. Une ligne fausse arrêtait la livraison.
+  \item Lectures SQL critiques environ 30\,\% plus rapides, mesurées sur les mêmes requêtes, avant et après. Comparaison en aveugle, ordre verrouillé. Le CSV portait le lot et la date, pour recompter le même lot plus tard.
+  \item Docker et GitHub Actions. C'est l'intégration que j'ai fait tourner : l'image du service suivait le dépôt Git. Le CSV daté restait le support du contrôle, pas un fichier perdu sur un poste.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, API, tests}{Vélizy}
+\begin{itemize}
+  \item Java 17 / Spring Boot. Modèle, persistance, API REST. Le besoin d'usage était traduit en contrat, le contrat en cas de test, le cas en code. La revue portait sur ce qui était livré.
+  \item TDD et JUnit. Couverture d'environ 85\,\%. Environ 35\,\% sur les chemins critiques, mesuré avant et après sur les mêmes scénarios. Le chiffre vient de ces deux passes, pas d'un seul essai.
+  \item Agile et revue de code. Le code a été repris par l'équipe. Les cas de test faisaient partie de ce qui a été repris, avec le module.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- boucle de contrôle et mesures}{Montbonnot}
+\begin{itemize}
+  \item Fauteuil à assistance électrique, avec les utilisateurs du dispositif. Des capteurs de distance alimentaient une boucle écrite en C, sous FreeRTOS. L'analyse Python écrivait, avec chaque résultat, le seuil, la fenêtre et la version du binaire. Le code est open source.
+  \item La latence a été abaissée d'environ 40\,\%. La baisse a été vérifiée sur le fauteuil, et l'arrêt sur obstacle a été rejoué. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré.
+\end{itemize}
+
+\Needspace{12\baselineskip}
+\section{Projets}
+
+\cvrole{Agent documentaire}{Projet personnel}
+{Prototype local, API et jeu de questions}{Hors production}
+\begin{itemize}
+  \item Prototype local en Python / FastAPI. Ce n'est pas un produit en production : le service tourne en local, sur un corpus fourni pour l'essai. Le parcours tient en quatre étapes : corpus, découpage, recherche, réponse qui cite le passage retenu.
+  \item Si le passage retrouvé ne contient pas la réponse, l'agent le dit. Il ne remplace pas ce passage par une affirmation qui n'y figure pas. Une réponse sans passage ne sort pas.
+  \item Les prompts sont dans Git, au même titre que le code. Le jeu de questions est fixe. Un changement de prompt n'est gardé que si le score mesuré sur ce jeu ne baisse pas.
+\end{itemize}
+
+\cvrole{Arcane}{Projet personnel}
+{Deux passages, exports que l'on peut recompter}{Prototype}
+\begin{itemize}
+  \item Python et PyQt. Évaluation clinique en deux temps, avec un ordre verrouillé. Une session interrompue se reprend là où elle s'était arrêtée.
+  \item Les exports sont des CSV datés. On peut recompter les réponses sans rouvrir l'écran. Une notice explique comment lire ces fichiers, pour que le recompte soit refaisable par quelqu'un d'autre.
+  \item L'archive est chiffrée le temps de la session. Une fois la session finie, le contrôle reste le CSV daté, pas l'écran.
+\end{itemize}
+
+\Needspace{12\baselineskip}
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur, informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, génie logiciel et bases de données. Anglais professionnel, TOEIC 950/990.
+  \item Projet académique DECA, en équipe : compilateur Java et jeux de tests. La couverture JaCoCo était d'environ 96\,\%. Tutorat de mathématiques à l'Université Grenoble Alpes, après les quatre années de tutorat pour les concours d'ingénieurs.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur, génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Quatre ans de tutorat pour les concours d'ingénieurs. Le tutorat de mathématiques à l'Université Grenoble Alpes est venu ensuite. Programmation et bases de données sur les quatre années du diplôme.
+\end{itemize}
+
+\vspace{10pt}
+\noindent\small
+La mission Mistertemp', réf. 202649AFRJ, porte sur du C\# / .NET dans un écosystème Microsoft, avec du SQL, Git et un anglais professionnel. J'y viens avec des services C\# / .NET déjà appelés, des API REST, PostgreSQL, et Git. L'intégration continue que j'ai pratiquée est GitHub Actions, avec Docker.
+Azure, je l'ai lu sur des configurations Terraform. J'y ai fait de petites modifications. Je n'en étais pas l'administrateur. Les chiffres du parcours sont des mesures : environ 30\,\% sur les lectures SQL, environ 85\,\% de couverture JUnit, environ 35\,\% sur les chemins critiques, environ 40\,\% de latence en moins sur le fauteuil, environ 96\,\% JaCoCo sur le projet DECA.
+Français natif, anglais professionnel, TOEIC 950/990, espagnol intermédiaire. Disponible immédiatement à Paris.
+
+\end{document}

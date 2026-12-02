@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.2pt, parsep=0pt, partopsep=0pt}
+\titlespacing*{\section}{0pt}{0pt}{2pt}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{3pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\skill}[2]{%
+  {\bfseries\color{accent}#1~:}\ #2\par\vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur .NET --- études, tests, maintenance}\\[3pt]
+  {\small Paris $\cdot$ mobilité Bordeaux $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}}\\[1pt]
+  {\small Français natif $\cdot$ Anglais professionnel, TOEIC~950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+De septembre à novembre 2026, des services C\# / .NET déjà en place : je lis l'appelant, le contrat, les traces, puis j'écris le correctif et les tests. La note du cas reste pour la maintenance.
+Le SQL que j'ai mesuré est PostgreSQL, sur les mêmes requêtes avant et après. Environ 30\,\% sur les lectures critiques, à Gustave Roussy.
+Ensimag, 2025. Mobile sur Bordeaux.
+
+\section{Compétences}
+\skill{Analyse}{Lire l'appelant, le contrat d'API et les traces avant de modifier une méthode. Entrée reçue, sortie obtenue, endroit de la divergence.}
+\skill{Spécifications}{Besoin d'usage traduit en contrat, en cas de test, puis en code. Écrans tenus : liste, détail, formulaire, chargement, erreur, rôle manquant.}
+\skill{Développement .NET}{Services \stack{C\# / .NET} déjà appelés par d'autres équipes. Premier jet avec Cursor et Claude, puis relecture du diff et revue.}
+\skill{Tests et recette}{Cas reproduit, TDD, JUnit. Comparaison en aveugle, ordre verrouillé. Une ligne fausse arrête la livraison.}
+\skill{Maintenance et SQL}{Documentation du cas avec le correctif, code repris par l'équipe. \stack{PostgreSQL}, lectures critiques mesurées. Git, Docker, GitHub Actions.}
+
+\section{Expériences}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Ingénieur logiciel (CDI) --- études et correctifs C\# / .NET}{Paris}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Analyse avant le changement. Les services \stack{C\# / .NET} étaient déjà appelés par d'autres équipes. Je lisais l'appelant, le contrat d'API et les traces : entrée reçue, sortie obtenue, endroit de la divergence. Le correctif partait d'un cas reproduit.
+  \item Développement tenu au cas. Cursor et Claude écrivaient le premier jet et des tests. Je relisais le diff, je relançais les tests, la modification passait en revue. Un changement plus large que le bug était ramené au périmètre.
+  \item La documentation du cas restait avec le correctif. Sur \stack{Terraform} et \stack{Azure}, je lisais la configuration et je faisais une petite modification. Je n'en étais pas l'administrateur.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- laboratoire MICS / Oncostat}{Villejuif / Saclay}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Application utilisée par des cliniciens. Les écrans \stack{React / TypeScript} couvraient la liste, le détail, le formulaire, le chargement, l'erreur et le rôle manquant.
+  \item Services \stack{Python / FastAPI} et API REST : JWT, renouvellement de session, rôles, journal d'accès. Les données étaient dans \stack{PostgreSQL}.
+  \item Recette des exports : effectif, clés, filtre, comparaison en aveugle, ordre verrouillé, CSV avec lot et date. pandas recomptait sans rouvrir l'écran. Une ligne fausse arrêtait la livraison.
+  \item Lectures SQL critiques environ 30\,\% plus rapides, mesurées sur les mêmes requêtes. \stack{Docker} et \stack{GitHub Actions}.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- analyse, tests, reprise}{Vélizy}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Le besoin d'usage était traduit en contrat, en cas de test, puis en code. Module \stack{Java 17 / Spring Boot} : modèle, persistance, API REST.
+  \item Tests en \stack{TDD}, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant et après sur les mêmes scénarios.
+  \item Le code a été repris par l'équipe. Agile et revues.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- fauteuil à assistance électrique}{Montbonnot}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Fauteuil à assistance électrique, avec les utilisateurs du dispositif. Capteurs de distance, boucle \stack{C / FreeRTOS}. L'analyse \stack{Python} écrivait, avec le résultat, le seuil, la fenêtre et la version du binaire.
+  \item Latence environ 40\,\% plus basse, vérifiée sur le fauteuil. L'arrêt sur obstacle était rejoué. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Code en source ouverte.
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\section{Projets}
+
+\cvrole{Arcane --- évaluation clinique en deux temps}{Projet personnel}
+{\stack{Python, PyQt}, spécification tenue, fichiers relisibles}{Prototype}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Le protocole tient en deux temps et l'ordre est verrouillé. La session se reprend.
+  \item Recette par le fichier : CSV datés, recompte sans rouvrir l'écran. Notice de lecture des fichiers. Archive chiffrée le temps de la session.
+\end{itemize}
+
+\cvrole{Agent documentaire}{Projet personnel}
+{\stack{Python / FastAPI}, jeu de questions fixe}{Prototype local}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Corpus, découpage, recherche, réponse citée. Si le passage ne contient pas la réponse, l'agent le dit. Ce n'est pas un produit en production.
+  \item Les prompts sont dans \stack{Git}. Le jeu de questions est fixe. Un changement de prompt n'est gardé que si le score ne baisse pas.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, génie logiciel, bases de données.
+  \item Projet académique DECA : compilateur \stack{Java} en équipe, jeux de tests, couverture \stack{JaCoCo} d'environ 96\,\%.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}[before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]
+  \item Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes.
+\end{itemize}
+
+\end{document}

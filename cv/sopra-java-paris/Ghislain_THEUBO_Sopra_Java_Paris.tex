@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlist[itemize]{leftmargin=1.15em,topsep=1pt,itemsep=1.2pt,parsep=0pt,partopsep=0pt,
+  before={\clubpenalty=10000 \widowpenalty=10000 \interlinepenalty=10000}}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{8\baselineskip}%
+  \vspace{2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par\nopagebreak
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par\nopagebreak
+  \vspace{1pt}%
+}
+\newcommand{\skill}[2]{\textbf{\color{accent}#1 :} #2\par\vspace{1pt}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur Java --- Spring Boot, tests}\\[4pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}}\\[1pt]
+  {\small Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Six mois chez Dassault Systèmes, sur un module Java 17 et Spring Boot : modèle, API, tests écrits avant le comportement. Environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant et après. L'équipe a repris le code.
+À Gustave Roussy, les écrans React et TypeScript ont été utilisés par des cliniciens, avec PostgreSQL derrière. Les lectures critiques ont gagné environ 30\,\%.
+Ensimag, 2025. Disponible à Paris.
+
+\section{Compétences}
+\small
+\skill{Java}{Java 17, Spring Boot, modèle, persistance, API REST. TDD, JUnit, environ 85\,\% de couverture. Livré chez Dassault Systèmes, repris par l'équipe}
+\skill{Mesure}{environ 35\,\% sur les chemins critiques, avant et après, mêmes scénarios. Lectures SQL environ 30\,\% plus rapides, mêmes requêtes}
+\skill{Données}{PostgreSQL, SQL, pandas. Exports : effectif, clés, filtre. Une ligne fausse arrête la livraison}
+\skill{React}{TypeScript en production, Gustave Roussy : liste, détail, formulaire, chargement, erreur, rôle manquant}
+\skill{Qualité}{revue, agile, Git, Docker, GitHub Actions. Cursor et Claude pour le premier jet, puis relecture, tests et revue}
+\skill{Autres}{Python / FastAPI livré. C\# / .NET sur des services déjà appelés par d'autres équipes, de septembre à novembre 2026}
+
+\section{Expériences}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Ingénieur logiciel (CDI) --- correctif borné, tests, revue}{Paris}
+\begin{itemize}
+  \item Services C\# / .NET déjà appelés par d'autres équipes. Avant de modifier une méthode, je lisais l'appelant, le contrat d'API et les traces : entrée reçue, sortie obtenue, endroit de la divergence.
+  \item Le correctif partait d'un cas reproduit. Cursor et Claude écrivaient le premier jet et des tests. Je relisais le correctif, je lançais les tests, et la revue tranchait. La documentation du cas restait avec le correctif.
+  \item Un changement plus large que l'anomalie était ramené au périmètre. Terraform et Azure : lecture et petite modification, avec revue. Je ne m'en présente pas comme administrateur.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- React en production, PostgreSQL}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Écrans React / TypeScript : liste, détail, formulaire, chargement, erreur, rôle manquant. Services Python / FastAPI. PostgreSQL derrière l'API.
+  \item API REST, JWT, renouvellement de session, rôles, journal d'accès. Exports contrôlés par l'effectif, les clés et le filtre. pandas recomptait sans rouvrir l'écran. Une ligne fausse arrêtait la livraison.
+  \item Lectures SQL critiques environ 30\,\% plus rapides, mesurées sur les mêmes requêtes. Le chiffre n'était annoncé qu'après cette mesure.
+  \item Comparaison en aveugle, ordre verrouillé, CSV avec lot et date. Docker et GitHub Actions pour que quelqu'un d'autre rejoue le contrôle.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java 17, Spring Boot, TDD}{Vélizy}
+\begin{itemize}
+  \item Java 17 et Spring Boot : modèle, persistance, API REST. Un besoin d'usage était traduit en contrat, en cas de test, puis en code.
+  \item TDD, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant et après sur les mêmes scénarios. Le chiffre vient de cette comparaison.
+  \item Revue de code, en agile. Le code a été repris par l'équipe.
+\end{itemize}
+
+\Needspace{16\baselineskip}
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- mesures sur le dispositif, boucle C}{Montbonnot}
+\begin{itemize}
+  \item Fauteuil à assistance électrique, avec les utilisateurs du dispositif. Capteurs de distance. Boucle en C / FreeRTOS. L'analyse Python écrivait le seuil, la fenêtre et la version du binaire avec le résultat.
+  \item Latence environ 40\,\% plus basse, vérifiée sur le fauteuil. L'arrêt sur obstacle était rejoué. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Code open source.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Angular --- projet personnel}{Projet personnel}
+{Liste, détail, formulaire, appels HTTP}{Pas en production}
+\begin{itemize}
+  \item Projet personnel, pas une application en production et pas une mission. Trois écrans : liste, détail, formulaire.
+  \item Les données viennent d'appels HTTP.
+  \item L'interface livrée en production est celle de Gustave Roussy, en React et TypeScript : liste, détail, formulaire, chargement, erreur, rôle manquant.
+\end{itemize}
+
+\cvrole{Agent documentaire}{Projet personnel}
+{Python / FastAPI, prototype local}{Pas un produit en production}
+\begin{itemize}
+  \item Corpus, découpage, recherche, réponse citée. Si le passage ne contient pas la réponse, l'agent le dit.
+  \item Les prompts sont dans Git. Le jeu de questions est fixe.
+  \item Un changement de prompt n'est gardé que si le score ne baisse pas. Ce n'est pas un produit en production.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, génie logiciel, bases de données.
+  \item Projet académique DECA : compilateur Java en équipe, jeux de tests, couverture JaCoCo environ 96\,\%.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes.
+\end{itemize}
+
+\end{document}
