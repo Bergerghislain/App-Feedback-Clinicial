@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.3pt, parsep=0pt, partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\vspace{6pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{5\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur R\&D --- Python, optimisation, simulation}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Ensimag}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag, informatique et mathématiques appliquées. Je cherche un poste de R\&D où un algorithme se juge sur des scénarios rejoués, pas sur une démo.
+À l'Inria, j'ai tenu une décision sous contrainte de temps, en \stack{C} et en \stack{Python}, rejouée sur le dispositif. En industrie, \stack{Python} et \stack{SQL} ont servi à compter, filtrer et arrêter une livraison quand le chiffre ne collait pas.
+J'ai écrit une étude personnelle de \stack{dial-a-ride} simplifié : une flotte, des fenêtres, deux ordres d'insertion, les mêmes instances. La seconde politique ne domine pas la première. Je sais le dire.
+Je lis l'anglais technique (TOEIC 950/990). \stack{C++} et Cython ne sont pas encore mon langage de livraison. Je sais quel chemin chaud mérite d'y passer, après mesure.
+
+\section{Compétences}
+\small
+\textbf{Optimisation :} heuristique d'insertion, fenêtres de temps, capacité, refus explicite, compromis taux de service / distance. \stack{Dial-a-ride} sur instances synthétiques, graine fixe.\\[1pt]
+\textbf{Simulation :} scénarios rejouables, paramètres écrits, comparaison de deux politiques sur le même jeu. Un gain non rejoué n'est pas annoncé.\\[1pt]
+\textbf{Python :} scripts, \stack{pandas}, lectures de séries, contrôle d'exports. \stack{SQL} et PostgreSQL pour compter et filtrer.\\[1pt]
+\textbf{Performance :} \stack{C} sur une boucle de commande (latence mesurée). Profilage simple en Python. Tests, Git, Linux, Docker.\\[1pt]
+\textbf{Transmission :} spécification courte, chiffre avec sa limite, échange avec des non-spécialistes. Quatre ans de tutorat en mathématiques.
+
+\section{Expérience}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software engineer (CDI) --- services déjà en production}{Paris}
+\begin{itemize}
+  \item Services consommés par d'autres équipes. Quand le comportement s'écartait du contrat, on corrigeait à partir des traces, après relecture. Ce poste n'était pas de la recherche opérationnelle. Il compte pour le cycle de vie d'un code déjà en service : bug remonté, cause, correctif relu.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- Python, données, mesure}{Paris / Saclay}
+\begin{itemize}
+  \item Traitements \stack{Python} et \stack{SQL}. Pour chaque lot : effectif, clés, lignes d'export qui doivent coller au filtre. Un écart arrêtait la livraison. Les lectures critiques ont gagné environ 30\,\%, chiffre annoncé après mesure.
+  \item Comparaison des sorties à une référence humaine, en aveugle, avec un score et des CSV datés. On ne disait pas qu'un changement était meilleur sur une impression. \stack{pandas} préparait le fichier et vérifiait l'écart sans ouvrir l'application.
+  \item Un besoin flou (comparer deux conclusions, garder une trace) a été traduit en règles, en exports et en documentation de ce que le calcul mesure, et de ce qu'il ne mesure pas. Les cliniciens s'en sont servis.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- performance et qualité de code}{Vélizy}
+\begin{itemize}
+  \item Module \stack{Java} livré à l'équipe, avec \stack{TDD} et JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant d'être annoncé. Un gain non rejoué ne sortait pas du compte-rendu.
+  \item Le code a été repris par l'équipe. La revue et les tests faisaient partie de la livraison, pas d'une passe après coup. C'est le niveau que je mets sur un algorithme qui part en production.
+\end{itemize}
+
+\cvrole{LIG --- Laboratoire d'informatique de Grenoble}{Février 2025 -- mars 2025}
+{Stage --- campagnes d'essais rejouables}{Grenoble}
+\begin{itemize}
+  \item Scripts de migration de machines virtuelles \stack{OpenStack} sur Grid'5000, avec Alain Tchana. Mesure du compromis performance / disponibilité. Chaque essai se relançait. Le scénario, les entrées et la mesure tenaient dans des scripts, pas dans un souvenir.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire R\&D --- décision sous contrainte, Python et C}{Montbonnot}
+\begin{itemize}
+  \item Logiciel de contrôle d'un fauteuil à assistance électrique. Les capteurs de distance produisent une série. Le logiciel doit décider, assez vite, s'il faut arrêter. J'ai repris les modules en \stack{C / FreeRTOS} et \stack{Python}.
+  \item La latence de commande a baissé d'environ 40\,\%. L'arrêt sur obstacle a été vérifié sur le fauteuil, pas seulement sur un fichier. Un changement qui améliorait le chiffre et dégradait le comportement réel a été retiré.
+  \item Chaque version se rejouait. Le code est open source, avec de quoi refaire l'essai. Les paramètres n'étaient pas des constantes cachées. Les essais se faisaient avec les utilisateurs du dispositif.
+\end{itemize}
+
+\section{Projet}
+
+\cvrole{Dial-a-ride simplifié --- deux politiques, mêmes instances}{2026}
+{\stack{Python, heuristique d'insertion, fenêtres, capacité}}{Étude personnelle}
+\begin{itemize}
+  \item Une flotte, un dépôt, des requêtes prise / dépose, une demande, des fenêtres, une capacité. L'insertion teste les positions de prise puis de dépose, refuse la requête si aucune position ne tient, et retient le moindre détour.
+  \item Vingt instances de douze requêtes, graine fixe, capacité 3. Ordre tiré : 76 requêtes servies sur 240, distance totale 2\,965. Fenêtres les plus serrées d'abord : 69 servies, distance 2\,738. La seconde politique raccourcit la tournée et en sert moins.
+  \item Je ne conclus pas qu'une politique domine. L'objectif doit être choisi : taux de service, distance, ou les deux avec un poids. Les refus sont comptés, pas cachés dans la moyenne. Ce n'est pas le moteur d'un opérateur. C'est le geste que je viens exercer avant de toucher au vôtre : scénario, paramètre, comparaison, limite.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, logiciel et bases de données. Travaux rendus sous Git. TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Programmation, bases de données, systèmes. Bac+5.
+\end{itemize}
+
+\section{Langues}
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, à l'écrit et à l'oral, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.\\[1pt]
+Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes. J'explique un calcul, je laisse la personne le refaire, je réécris ce qui n'est pas passé.
+
+\end{document}
