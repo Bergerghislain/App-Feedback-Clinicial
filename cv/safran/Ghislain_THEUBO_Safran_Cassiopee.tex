@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlist[itemize]{leftmargin=1.15em,topsep=1pt,itemsep=1.2pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+\newcommand{\skill}[2]{\textbf{\color{accent}#1 :} #2\\[0pt]}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur full stack --- C\#, React, PostgreSQL}\\[4pt]
+  {\small Paris / Île-de-France $\cdot$ Disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Ingénieur diplômé de Grenoble INP -- Ensimag. J'ai livré des services \textbf{C\#/.NET} déjà appelés par d'autres équipes, une interface \textbf{React / TypeScript} branchée sur une API et sur \textbf{PostgreSQL}, et un module \textbf{Java / Spring Boot} couvert par des tests.
+Cursor et Claude sont ouverts tous les jours : ils proposent le premier jet, je relis, je teste, et je ne pousse que ce que je peux réexpliquer.
+Je sais tenir un contrat d'API, lire une mesure, et arrêter une livraison quand l'export ne colle pas au filtre.
+
+\section{Compétences techniques}
+\small
+\skill{Backend}{C\#/.NET, Java 17, Spring Boot, Python, FastAPI, API REST}
+\skill{Frontend}{React, TypeScript, JavaScript, HTML5, CSS}
+\skill{Données}{SQL, PostgreSQL, modélisation relationnelle, contrôle des exports}
+\skill{Qualité}{tests unitaires et d'intégration, TDD, JUnit, revues de code, diagnostic à partir des traces}
+\skill{Assistants de code}{Cursor, Claude : génération, relecture, tests, refactor, documentation. Le diff reste relu}
+\skill{Outils}{Git, Docker, GitHub Actions, Linux}
+\skill{Mesure}{C, FreeRTOS, validation sur dispositif réel}
+
+\section{Expériences professionnelles}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software engineer --- C\# / .NET, diagnostic}{Paris}
+\begin{itemize}
+  \item Services \textbf{C\#/.NET} déjà en production, appelés par d'autres équipes. Avant de modifier une méthode, je lisais l'appelant, le contrat de l'API et les traces du dernier échec : entrée reçue, sortie obtenue, endroit où les deux divergeaient.
+  \item Le correctif partait d'un cas reproduit, pas d'une impression. Cursor et Claude écrivaient le premier jet, y compris des tests. Je relisais le diff, je lançais les tests, et je ne poussais que ce que je pouvais réexpliquer en revue.
+  \item La revue portait sur la non-régression du service existant. Un assistant qui proposait un changement plus large que le bug était ramené au périmètre. La documentation du cas restait avec le correctif, pour que le prochain lecteur retrouve l'écart.
+\end{itemize}
+
+\cvrole{Gustave Roussy -- CentraleSupélec, laboratoire MICS}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel --- React, API et PostgreSQL}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens, pas une maquette. Écrans \textbf{React / TypeScript} : liste, détail, formulaire, états de chargement, d'erreur et de rôle manquant. Les écrans parlaient à des services \textbf{Python / FastAPI}, avec \textbf{PostgreSQL} derrière.
+  \item API REST documentées par leur contrat : filtres, effectifs, colonnes d'export. Authentification JWT, renouvellement de session, rôles. Un journal d'accès gardait qui avait lu quoi. Les données ne sortaient pas du cadre prévu.
+  \item Chaque export devait coller au filtre annoncé. \textbf{pandas} recomptait les lignes, les clés et les écarts sans rouvrir l'écran. Une ligne fausse arrêtait la livraison. Les lectures SQL les plus utilisées ont gagné environ \textbf{30\,\%}, chiffre posé après mesure sur les mêmes requêtes.
+  \item Comparaison en aveugle entre une sortie de modèle et une référence humaine. L'origine n'était pas visible au premier temps de notation, le raisonnement se notait ensuite, l'ordre était verrouillé. Les CSV portaient le lot et la date. Docker et GitHub Actions permettaient à quelqu'un d'autre de rejouer le contrôle.
+\end{itemize}
+
+\cvrole{Dassault Systèmes -- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, performance}{Vélizy}
+\begin{itemize}
+  \item Module existant repris puis livré à l'équipe, en \textbf{Java 17 / Spring Boot} : modèle, persistance, API REST. Le besoin venait des retours d'usage. Je le traduisais en contrat d'API, en cas de test, puis en code.
+  \item \textbf{TDD} et JUnit, environ \textbf{85\,\%} de couverture. Les tests précédaient le comportement, et la revue vérifiait qu'un correctif ne cassait pas un cas déjà couvert. Le module a été repris par l'équipe, avec la documentation pour le relire.
+  \item Environ \textbf{35\,\%} sur les chemins critiques, mesuré avant / après sur les mêmes scénarios. Un gain non rejoué ne sortait pas du compte-rendu. Livraison en Agile : découpage, revue, et correction quand le comportement réel s'écartait de ce qui avait été annoncé.
+\end{itemize}
+
+\cvrole{Inria Grenoble -- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire R\&D --- C, Python, mesures}{Montbonnot}
+\begin{itemize}
+  \item Logiciel de contrôle d'un fauteuil à assistance électrique, essayé avec les utilisateurs du dispositif. Les capteurs de distance produisent une série. La boucle en \textbf{C / FreeRTOS} devait décider, assez vite, s'il fallait arrêter. L'analyse des essais était en Python : seuil, fenêtre, version du binaire, écrits avec le résultat.
+  \item Latence de commande environ \textbf{40\,\%} plus basse, vérifiée sur le fauteuil et pas seulement sur un fichier. L'arrêt sur obstacle était rejoué à chaque version. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Le code est open source, avec de quoi refaire la manipulation.
+\end{itemize}
+
+\section{Projets}
+\cvrole{Compilateur Java DECA}{Projet académique, Ensimag}
+{Java, tests, couverture}{Grenoble}
+\begin{itemize}
+  \item Compilateur écrit en équipe : analyse du langage, génération, et jeux de tests qui couvrent les cas limites, pas seulement le chemin nominal. Couverture mesurée avec JaCoCo, environ \textbf{96\,\%}.
+  \item Un test qui passait sur un exemple trop simple était réécrit. La revue d'équipe servait à vérifier que le comportement annoncé était celui que le test exécutait.
+\end{itemize}
+
+\cvrole{Arcane --- exports d'une comparaison}{2026}
+{Python, protocole, CSV}{Usage clinique}
+\begin{itemize}
+  \item Outil de saisie pour une comparaison en deux temps. Le logiciel empêche d'inverser l'ordre, reprend la session, et écrit des CSV datés. On peut recompter les notes sans rouvrir l'écran.
+  \item La notice dit ce qu'on ouvre, ce qu'on ne modifie pas à la main, et comment relire les fichiers. C'est le niveau de finition que je vise sur un export que quelqu'un d'autre devra réanalyser.
+\end{itemize}
+
+\section{Formation et langues}
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\small Algorithmique, génie logiciel, systèmes, bases de données, méthodes numériques et statistiques.
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\small
+\textbf{Français :} natif $\cdot$ \textbf{Anglais :} professionnel (TOEIC 950/990) $\cdot$ \textbf{Espagnol :} intermédiaire.
+
+\end{document}
