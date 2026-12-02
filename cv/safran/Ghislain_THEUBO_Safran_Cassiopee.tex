@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlist[itemize]{leftmargin=1.15em,topsep=1pt,itemsep=1.2pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+\newcommand{\skill}[2]{\textbf{\color{accent}#1 :} #2\\[0pt]}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur full stack --- C\#, React, PostgreSQL}\\[4pt]
+  {\small Paris / Île-de-France $\cdot$ Disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel (TOEIC 950/990)}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Ingénieur diplômé de Grenoble INP -- Ensimag. J'ai livré des services \textbf{C\#/.NET} déjà appelés par d'autres équipes, une interface \textbf{React / TypeScript} branchée sur une API et sur \textbf{PostgreSQL}, et un module \textbf{Java / Spring Boot} couvert par des tests.
+Cursor et Claude sont ouverts tous les jours : ils proposent le premier jet, je relis, je teste, et je ne pousse que ce que je peux réexpliquer.
+Je sais tenir un contrat d'API, lire une mesure, et arrêter une livraison quand l'export ne colle pas au filtre.
+
+\section{Compétences techniques}
+\small
+\skill{Backend}{C\#/.NET, Java 17, Spring Boot, Python, FastAPI, API REST}
+\skill{Frontend}{React, TypeScript, JavaScript, HTML5, CSS}
+\skill{Données}{SQL, PostgreSQL, modélisation relationnelle, contrôle des exports}
+\skill{Qualité}{tests unitaires et d'intégration, TDD, JUnit, revues de code, diagnostic à partir des traces}
+\skill{Assistants de code}{Cursor, Claude : génération, relecture, tests, refactor, documentation. Le diff reste relu}
+\skill{Outils}{Git, Docker, GitHub Actions, Linux}
+\skill{Mesure}{C, FreeRTOS, validation sur dispositif réel}
+
+\section{Expériences professionnelles}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software engineer --- C\# / .NET, diagnostic}{Paris}
+\begin{itemize}
+  \item Services \textbf{C\#/.NET} déjà consommés par d'autres équipes. Un écart entre le contrat et le comportement se lisait dans les traces : entrée, sortie, endroit où les deux divergeaient.
+  \item Cursor et Claude proposaient le correctif. Je le relisais, je le testais, et je ne gardais que ce que je pouvais réexpliquer. La revue portait sur la non-régression du service existant.
+\end{itemize}
+
+\cvrole{Gustave Roussy -- CentraleSupélec, laboratoire MICS}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel --- React, API et PostgreSQL}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens : écrans \textbf{React / TypeScript}, services \textbf{Python / FastAPI}, persistance \textbf{PostgreSQL}. Chargement, erreur et rôle manquant étaient visibles à l'écran, pas seulement dans la console.
+  \item API REST, authentification JWT, renouvellement de session et rôles. Journal d'accès et exports datés : le fichier porte le lot, et une ligne qui ne colle pas au filtre arrête la livraison.
+  \item Lectures critiques environ \textbf{30\,\%} plus rapides, chiffre annoncé après mesure. Docker et GitHub Actions pour rejouer le contrôle.
+\end{itemize}
+
+\cvrole{Dassault Systèmes -- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, performance}{Vélizy}
+\begin{itemize}
+  \item Module \textbf{Java 17 / Spring Boot} livré à l'équipe : modèle, API REST, tests. \textbf{TDD} et JUnit, environ \textbf{85\,\%} de couverture. Le code a été repris par l'équipe.
+  \item Environ \textbf{35\,\%} sur les chemins critiques, mesuré avant d'être annoncé. Un gain non rejoué ne sortait pas du compte-rendu. Revue de code et Agile faisaient partie de la livraison.
+\end{itemize}
+
+\cvrole{Inria Grenoble -- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire R\&D --- C, Python, mesures}{Montbonnot}
+\begin{itemize}
+  \item Boucle de commande en \textbf{C / FreeRTOS} pour un fauteuil à assistance électrique, analyse des essais en Python. Latence d'environ \textbf{40\,\%} en moins, vérifiée sur le fauteuil. Un changement qui améliorait le chiffre et dégradait l'arrêt réel a été retiré.
+\end{itemize}
+
+\section{Formation et langues}
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\small Algorithmique, génie logiciel, systèmes, bases de données. Projet DECA : compilateur Java en équipe, couverture JaCoCo environ 96\,\%.
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\small
+\textbf{Français :} natif $\cdot$ \textbf{Anglais :} professionnel (TOEIC 950/990) $\cdot$ \textbf{Espagnol :} intermédiaire.
+
+\end{document}
