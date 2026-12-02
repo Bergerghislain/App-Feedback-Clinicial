@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.2pt, parsep=0pt, partopsep=0pt}
+\AtBeginEnvironment{itemize}{\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule]
+
+\titlespacing*{\section}{0pt}{0pt}{2pt}
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{3pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\skill}[2]{%
+  \textbf{#1 :} #2\par\vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur logiciel --- React, TypeScript, FastAPI, contrôle d'accès}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Diplôme d'ingénieur, Grenoble INP -- Ensimag, informatique et mathématiques appliquées, 2025. Je candidate au CDI d'ingénieur logiciel de l'équipe R\&D Carbase, à Paris. La pile du poste est celle que j'ai livrée : React, TypeScript, FastAPI, PostgreSQL. Jeune diplômé, disponible immédiatement.
+À Gustave Roussy, des cliniciens ont utilisé l'application. Les écrans couvrent la liste, le détail, le formulaire, le chargement, l'erreur et le rôle manquant. L'accès tient sur un JWT, un renouvellement de session, des rôles et un journal. Un export est contrôlé sur l'effectif, les clés et le filtre. pandas recompte sans rouvrir l'écran. Une ligne fausse arrête la livraison. Les lectures critiques, environ 30\,\% plus rapides, ont été mesurées sur les mêmes requêtes.
+L'IA que je peux montrer est un prototype documentaire local. Le corpus est découpé, la réponse cite le passage, et l'agent le dit quand le passage ne contient pas la réponse. Les prompts sont dans Git. Le jeu de questions est fixe : un changement de prompt n'est gardé que si le score ne baisse pas. Ce n'est pas une inférence auto-hébergée en production. Cursor et Claude écrivent le premier jet et des tests. Je relis le diff, et un changement plus large que le cas revient au périmètre.
+
+\section{Compétences}
+\small
+\skill{Écrans}{React, TypeScript. Liste, détail, formulaire, chargement, erreur, rôle manquant.}
+\skill{Services}{Python, FastAPI, API REST, PostgreSQL, SQL, pandas. Java 17, Spring Boot. C\# / .NET.}
+\skill{Accès}{JWT, renouvellement de session, rôles, journal d'accès. Export contrôlé sur l'effectif, les clés et le filtre. Archive chiffrée le temps d'une session.}
+\skill{IA}{Prototype documentaire local : corpus, découpage, recherche, réponse citée, refus si le passage ne porte pas la réponse. Prompts dans Git, jeu de questions fixe. Cursor et Claude, puis relecture du diff.}
+\skill{Livraison}{Docker, GitHub Actions, Git, TDD, JUnit. Terraform et Azure : lecture et petite modification d'une configuration.}
+
+\section{Expériences}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Ingénieur logiciel (CDI) --- services déjà appelés, correctif cadré}{Paris}
+\begin{itemize}
+  \item Services \stack{C\# / .NET} déjà appelés par d'autres équipes. Avant de modifier une méthode, je lis l'appelant, le contrat d'API et les traces : l'entrée reçue, la sortie obtenue, et l'endroit où les deux divergent.
+  \item Le correctif part d'un cas reproduit. Cursor et Claude écrivent le premier jet et des tests. Je relis le diff, je lance les tests, la revue suit. Un changement plus large que le bug est ramené au périmètre du cas. La documentation du cas reste avec le correctif.
+  \item \stack{Terraform} et Azure : lecture d'une configuration, et une petite modification.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- application clinique}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Écrans \stack{React / TypeScript} : liste, détail, formulaire, chargement, erreur, et l'état affiché quand le rôle manque. L'écran dit ce qui se passe, y compris quand l'accès n'est pas accordé.
+  \item Services \stack{Python / FastAPI}, \stack{PostgreSQL}, API REST. L'accès est un JWT, avec renouvellement de session, des rôles et un journal d'accès. L'export est contrôlé sur l'effectif, les clés et le filtre. \stack{pandas} recompte le fichier sans rouvrir l'écran. Une ligne fausse arrête la livraison. Les données restent dans ce cadre.
+  \item Lectures SQL critiques environ 30\,\% plus rapides. La mesure compare les mêmes requêtes, avant et après. Comparaison des conclusions en aveugle, ordre verrouillé, CSV qui porte le lot et la date, pour pouvoir recompter ensuite.
+  \item \stack{Docker} et \stack{GitHub Actions}. L'image et la chaîne d'intégration partent avec le code, ainsi que le journal d'accès.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- Java, tests, code repris}{Vélizy}
+\begin{itemize}
+  \item \stack{Java 17 / Spring Boot}. Le livrable couvre le modèle, la persistance et l'API REST. Un besoin d'usage est traduit d'abord en contrat, ensuite en cas de test, ensuite en code.
+  \item \stack{TDD}, JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant et après, sur les mêmes scénarios.
+  \item Le code a été repris par l'équipe. Le travail s'est fait en agile, avec des revues sur le diff.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- fauteuil, capteurs, boucle de commande}{Montbonnot}
+\begin{itemize}
+  \item Fauteuil à assistance électrique, avec les utilisateurs du dispositif. Capteurs de distance. Boucle de commande en \stack{C / FreeRTOS}. L'analyse \stack{Python} écrit, avec le résultat, le seuil, la fenêtre et la version du binaire, pour pouvoir relire l'essai.
+  \item Latence environ 40\,\% plus basse, vérifiée sur le fauteuil. L'arrêt sur obstacle est rejoué. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Le code est en sources ouvertes.
+\end{itemize}
+
+\Needspace{16\baselineskip}
+\section{Projets}
+
+\cvrole{Agent documentaire}{Projet personnel}
+{\stack{Python, FastAPI} --- prototype local, évaluation}{Prototype}
+\begin{itemize}
+  \item Prototype local en \stack{Python / FastAPI}. Le corpus est découpé, la recherche ramène des passages, la réponse cite ceux qu'elle utilise. Si le passage ne contient pas la réponse, l'agent le dit.
+  \item Les prompts sont dans \stack{Git}. Le jeu de questions est fixe et il est rejoué avant de garder un changement. Un nouveau prompt ne reste que si le score ne baisse pas.
+  \item C'est un prototype et une évaluation, sur une machine locale. Ce n'est pas un produit en production, et ce n'est pas une inférence auto-hébergée.
+\end{itemize}
+
+\cvrole{Arcane --- évaluation clinique en deux temps}{Projet personnel}
+{\stack{Python, PyQt} --- ordre verrouillé, archive chiffrée}{Prototype}
+\begin{itemize}
+  \item Évaluation clinique en deux temps, en \stack{Python} et PyQt. L'ordre des deux temps est verrouillé. Une session interrompue se reprend là où elle en était.
+  \item Les CSV portent une date. Le décompte peut être refait sans rouvrir l'écran. Une notice explique comment lire les fichiers.
+  \item Les fichiers de la session tiennent dans une archive chiffrée, le temps de la session. Ils restent dans ce cadre.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, génie logiciel, bases de données.
+  \item Projet académique DECA : compilateur Java écrit en équipe, jeux de tests, couverture JaCoCo environ 96\,\%. Anglais professionnel, TOEIC 950/990.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes.
+\end{itemize}
+
+\end{document}
