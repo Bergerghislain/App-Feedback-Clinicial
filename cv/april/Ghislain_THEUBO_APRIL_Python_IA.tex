@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.2pt, parsep=0pt, partopsep=0pt,
+  before={\clubpenalty=10000 \widowpenalty=10000 \interlinepenalty=10000}}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{6\baselineskip}%
+  \vspace{4pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par\nopagebreak
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par\nopagebreak
+  \vspace{1.5pt}%
+}
+
+\newcommand{\skill}[2]{%
+  {\bfseries\color{ink}#1}~: #2\par
+  \vspace{1.2pt}%
+}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Développeur Python}\\[3pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small
+  \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Neuf mois à Gustave Roussy, sur des services Python utilisés par des cliniciens. Un export qui ne colle pas au filtre ne part pas. Une comparaison de sorties se fait en aveugle, avec un score qu'on peut recompter.
+À côté, un outil local répond à partir d'un corpus : il cite le passage, ou dit que le passage ne contient pas la réponse. Le prompt ne change que si le jeu de questions ne baisse pas.
+Claude et Cursor écrivent le premier jet. Le diff part après relecture et tests. Diplômé de l'Ensimag en 2025, informatique et mathématiques appliquées.
+
+\section{Compétences}
+\skill{Python}{FastAPI, API REST, pandas, scripts de contrôle. Les tests portent sur les fichiers produits : effectif, clés, filtre.}
+\skill{Données}{PostgreSQL, SQL, exports recomptés sans rouvrir l'écran, lectures mesurées sur les mêmes requêtes.}
+\skill{Qualité des réponses}{comparaison en aveugle, ordre verrouillé, CSV avec lot et date, refus si le passage ne contient pas la réponse, jeu de questions fixe, prompts dans Git.}
+\skill{Livraison}{Git, revues, Docker, GitHub Actions. Java 17, Spring Boot, JUnit et TDD, sur un module repris par l'équipe.}
+\skill{Assistants de code}{Claude et Cursor pour le premier jet et les tests. Le diff est relu, les tests sont lancés, puis le changement part en revue.}
+
+\section{Expériences}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}{Ingénieur logiciel (CDI)}{Paris}
+\begin{itemize}
+  \item Services C\# / .NET déjà appelés par d'autres équipes. Avant de modifier une méthode : lecture de l'appelant, du contrat d'API et des traces. Les traces donnent l'entrée reçue, la sortie obtenue, et l'endroit de la divergence.
+  \item Correctif à partir d'un cas reproduit. Cursor et Claude écrivent le premier jet et des tests. Relecture du diff, tests, revue. Un changement plus large que le bug est ramené au périmètre.
+  \item La documentation du cas reste avec le correctif. Terraform et Azure : lecture et petite modification seulement. Je ne suis pas l'administrateur de ces environnements.
+\end{itemize}
+
+\cvrole{Gustave Roussy et CentraleSupélec, MICS / Oncostat}{Janvier 2026 -- septembre 2026}{Ingénieur logiciel (CDD)}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Services Python / FastAPI, données PostgreSQL, API REST. L'accès passe par JWT, le renouvellement de session, les rôles et un journal d'accès. Écrans React / TypeScript : liste, détail, formulaire, chargement, erreur, rôle manquant.
+  \item Exports tenus par trois contrôles : effectif, clés, filtre. pandas recompte le fichier sans rouvrir l'écran. Une ligne fausse arrête la livraison.
+  \item Lectures SQL critiques environ 30\,\% plus rapides, mesurées sur les mêmes requêtes. Livraison avec Docker et GitHub Actions.
+  \item Qualité des sorties : comparaison en aveugle, ordre verrouillé, CSV avec le lot et la date.
+\end{itemize}
+
+\cvrole{Dassault Systèmes, 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}{Ingénieur logiciel stagiaire}{Vélizy}
+\begin{itemize}
+  \item Java 17 / Spring Boot. Le périmètre couvre le modèle, la persistance et l'API REST. Le besoin d'usage est traduit en contrat, puis en cas de test, puis en code.
+  \item TDD et JUnit. Couverture d'environ 85\,\%. Environ 35\,\% sur les chemins critiques, mesuré avant et après, sur les mêmes scénarios.
+  \item Le code a été repris par l'équipe. Le rythme était agile, avec revue.
+\end{itemize}
+
+\cvrole{Inria Grenoble, Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}{Stagiaire}{Montbonnot}
+\begin{itemize}
+  \item Fauteuil à assistance électrique, avec les utilisateurs du dispositif. Capteurs de distance, boucle C / FreeRTOS. L'analyse Python écrit, avec le résultat, le seuil, la fenêtre et la version du binaire.
+  \item Latence environ 40\,\% plus basse, vérifiée sur le fauteuil. L'arrêt sur obstacle est rejoué. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Code open source.
+\end{itemize}
+
+\Needspace{12\baselineskip}
+\section{Projets}
+
+\cvrole{Questions sur un corpus}{Projet personnel}{Python / FastAPI, RAG, évaluation, refus}{Prototype local}
+\begin{itemize}
+  \item Prototype local en Python / FastAPI. Ce n'est pas un produit en production.
+  \item Corpus, découpage, recherche, réponse citée. Si le passage ne contient pas la réponse, l'agent le dit.
+  \item Prompts dans Git. Jeu de questions fixe. Un changement de prompt n'est gardé que si le score ne baisse pas.
+\end{itemize}
+
+\cvrole{Arcane}{2026}{Python, PyQt, protocole, CSV}{Évaluation clinique}
+\begin{itemize}
+  \item Évaluation clinique en deux temps, en Python et PyQt. L'ordre est verrouillé. La session se reprend.
+  \item CSV datés. On peut recompter sans rouvrir l'écran.
+  \item Notice de lecture des fichiers. Archive chiffrée le temps de la session.
+\end{itemize}
+
+\section{Formation}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}{Diplôme d'ingénieur, informatique et mathématiques appliquées}{Grenoble}
+\begin{itemize}
+  \item Algorithmique, graphes, optimisation, méthodes numériques, statistique, génie logiciel, bases de données.
+  \item Projet académique DECA : compilateur Java en équipe, jeux de tests, couverture JaCoCo environ 96\,\%.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}{Diplôme d'ingénieur, génie informatique, top 12\,\% de la promotion}{Yaoundé}
+\begin{itemize}
+  \item Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes.
+\end{itemize}
+
+\end{document}
