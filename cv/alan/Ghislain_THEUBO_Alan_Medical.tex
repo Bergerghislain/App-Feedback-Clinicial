@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.15em, topsep=1pt, itemsep=1.2pt, parsep=0pt, partopsep=0pt}
+\AtBeginEnvironment{itemize}{\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule]
+
+\titlespacing*{\section}{0pt}{0pt}{2pt}
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{3pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+
+\newcommand{\skill}[2]{%
+  \textbf{#1:} #2\par\vspace{1pt}%
+}
+
+\newcommand{\stack}[1]{\textbf{\color{accent}#1}}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Software Engineer, clinical product}\\[3pt]
+  {\small Paris $\cdot$ available immediately $\cdot$ anywhere in France, hybrid $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}}\\[1pt]
+  {\small French, native $\cdot$ English, professional, TOEIC 950/990 $\cdot$ Spanish, intermediate}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profile}
+\small
+Engineering degree, Grenoble INP -- Ensimag, computer science and applied mathematics, 2025. I am applying for Software Engineer, clinical product, anywhere in France, hybrid. Available immediately.
+Doctors used the clinical application at Gustave Roussy. I wrote the \stack{React} and \stack{TypeScript} screens --- list, detail, form, loading, error, and the state when the role is missing --- and the Python services, with \stack{FastAPI} and \stack{PostgreSQL}. Access was a JWT, session renewal, roles and an access log. An export was checked on headcount, keys and filter. pandas recounts the file without reopening the screen. One wrong line stopped the delivery. Critical SQL reads were about 30\,\% faster, measured on the same queries.
+Alan uses React, Python/Flask and PostgreSQL. The screens and the database match what I shipped. Flask is Alan's stack. The Python services I have shipped are FastAPI.
+Cursor and Claude write the first draft and the tests. I review the diff, I run the tests, and a change wider than the case goes back to the scope of the bug. The notes on the case stay with the fix.
+
+\section{Skills}
+\small
+\skill{Screens}{React, TypeScript. List, detail, form, loading, error, and the state shown when the role is missing.}
+\skill{Services}{Python services, FastAPI, REST, PostgreSQL, SQL, pandas. Flask is Alan's stack. Java 17, Spring Boot. C\# / .NET.}
+\skill{Medical data}{JWT, session renewal, roles, access log. An export is checked on headcount, keys and filter. Encrypted archive for the length of a session.}
+\skill{AI tools}{Cursor and Claude for the first draft and the tests, then a human review of the diff. A local documentary prototype, with a fixed question set, kept only when the score does not drop.}
+\skill{Delivery}{Docker, GitHub Actions, Git, TDD, JUnit. Terraform and Azure: reading a configuration, and a small change.}
+
+\section{Experience}
+
+\cvrole{Shift Technology}{September 2026 -- November 2026}
+{Software Engineer (permanent contract) --- services already called by other teams}{Paris}
+\begin{itemize}
+  \item \stack{C\# / .NET} services already called by other teams. Before changing a method, I read the caller, the API contract and the traces: the input that arrived, the output that came back, and the place where the two diverge.
+  \item The fix starts from a case I reproduced. Cursor and Claude write the first draft and the tests. I review the diff, I run the tests, and a review follows. A change wider than the bug is brought back to the scope of the case. The notes on the case stay with the fix.
+  \item \stack{Terraform} and Azure: reading a configuration, and a small change.
+\end{itemize}
+
+\cvrole{Gustave Roussy and CentraleSupélec --- MICS / Oncostat}{January 2026 -- September 2026}
+{Software Engineer (fixed-term contract) --- clinical application}{Villejuif / Saclay}
+\begin{itemize}
+  \item Doctors used the application. \stack{React / TypeScript} screens: list, detail, form, loading, error, and the state shown when the role is missing. The screen says what is happening, including when access is not granted.
+  \item Python services with \stack{FastAPI}, \stack{PostgreSQL} and a REST API. Access is a JWT, with session renewal, roles and an access log. The export is checked on headcount, keys and filter. \stack{pandas} recounts the file without reopening the screen. One wrong line stopped the delivery. Medical data stayed in that frame.
+  \item Critical SQL reads about 30\,\% faster. The measure compares the same queries, before and after. Conclusions are compared blind, the order is locked, and the CSV carries the batch and the date so the count can be redone.
+  \item \stack{Docker} and \stack{GitHub Actions}. The image and the pipeline ship with the code, and so does the access log.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{March 2025 -- September 2025}
+{Software Engineer (internship) --- Java, tests, code handed over}{Vélizy}
+\begin{itemize}
+  \item \stack{Java 17 / Spring Boot}. The work covers the model, the persistence and the REST API. A usage need was written first as a contract, then as test cases, then as code.
+  \item \stack{TDD}, JUnit, about 85\,\% coverage. About 35\,\% on the critical paths, measured before and after, on the same scenarios.
+  \item The team took the code over. The work was agile, with reviews of the diff.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{May 2024 -- August 2024}
+{Research internship --- power-assisted wheelchair, sensors}{Montbonnot}
+\begin{itemize}
+  \item Power-assisted wheelchair, with the people who use the device. Distance sensors. Control loop in \stack{C / FreeRTOS}. The \stack{Python} analysis writes, next to the result, the threshold, the window and the binary version, so the trial can be read again.
+  \item Latency about 40\,\% lower, checked on the wheelchair. The obstacle stop was replayed. A change that improved latency and degraded the real stop was removed. The code is open source.
+\end{itemize}
+
+\Needspace{16\baselineskip}
+\section{Projects}
+
+\cvrole{Documentary agent}{Personal project}
+{\stack{Python, FastAPI} --- local prototype, evaluation}{Prototype}
+\begin{itemize}
+  \item Local prototype in \stack{Python / FastAPI}. The corpus is split, search returns passages, and the answer cites the ones it uses. If the passage does not contain the answer, the agent says so.
+  \item Prompts live in \stack{Git}. The question set is fixed and it is replayed before a change is kept. A new prompt stays only if the score does not drop.
+  \item It is a prototype and an evaluation, on a local machine. It is not a production service.
+\end{itemize}
+
+\cvrole{Arcane --- two-step clinical evaluation}{Personal project}
+{\stack{Python, PyQt} --- locked order, encrypted archive}{Prototype}
+\begin{itemize}
+  \item Clinical evaluation in two steps, in \stack{Python} and PyQt. The order of the two steps is locked. A session that stops can be resumed where it left off.
+  \item The CSV files carry a date. The count can be redone without reopening the screen. A note explains how to read the files.
+  \item The files of the session sit in an encrypted archive for the length of the session. They stay inside that frame.
+\end{itemize}
+
+\section{Education}
+
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Engineering degree --- computer science and applied mathematics}{Grenoble}
+\begin{itemize}
+  \item Algorithms, graphs, optimization, numerical methods, statistics, software engineering, databases.
+  \item Academic project DECA: a Java compiler written in a team, test suites, JaCoCo coverage of about 96\,\%.
+\end{itemize}
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Engineering degree --- computer engineering, top 12\,\% of the class}{Yaoundé}
+\begin{itemize}
+  \item Four years of tutoring for engineering entrance exams, then mathematics at Université Grenoble Alpes.
+\end{itemize}
+
+\end{document}
