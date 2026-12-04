@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlist[itemize]{leftmargin=1.15em,topsep=1pt,itemsep=1.2pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+\newcommand{\skill}[2]{\textbf{\color{accent}#1 :} #2\\[0pt]}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur logiciel}\\[4pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ déplacements possibles $\cdot$ +33~6~82~86~62~79}\\[1pt]
+  {\small \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}
+  $\cdot$ \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}}\\[1pt]
+  {\small Français natif $\cdot$ Anglais professionnel, TOEIC 950/990 $\cdot$ Espagnol intermédiaire}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+Neuf mois à Gustave Roussy, avec des cliniciens. Un besoin flou est devenu des écrans, des règles et des fichiers qu'une autre personne peut recompter. Une ligne fausse arrêtait la livraison.
+À l'Inria, les essais se faisaient sur le fauteuil, avec les gens qui s'en servent. Un chiffre qui s'améliorait pendant que l'arrêt réel se dégradait a été retiré.
+Chez Shift Technology, un écart se reproduisait à partir des traces, puis on décidait du correctif. Le circuit d'un dossier d'anatomopathologie, je l'apprendrai sur site. Ensimag, 2025.
+
+\section{Compétences}
+\small
+\skill{Avec les utilisateurs}{besoin flou traduit en règles, en écrans et en fichiers. Notice de ce qu'on ouvre, de ce qu'on ne modifie pas, et de comment relire.}
+\skill{Sur place}{essai sur le dispositif, pas seulement sur un fichier. Prototype, essai, correction. Courbe montrée avec sa limite.}
+\skill{Reproduire}{entrée, sortie, endroit où les deux divergent. Correctif après un cas rejoué. Un changement trop large est ramené au problème.}
+\skill{Données}{PostgreSQL, SQL, pandas. Effectif, clés, filtre. Environ 30\,\% sur les lectures critiques, mesuré sur les mêmes requêtes.}
+\skill{Logiciel}{Python, FastAPI, React, TypeScript, API REST, Java 17, Spring Boot, C\#/.NET, Git, Docker, GitHub Actions.}
+\skill{Accès}{JWT, rôles, journal de qui a lu quoi. Les données ne sortaient pas du cadre prévu.}
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- cliniciens, règles, fichiers}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Le besoin de départ tenait en une phrase : comparer deux conclusions et garder une trace. J'en ai fait des écrans React / TypeScript, une API Python / FastAPI, et des CSV datés. Liste, détail, formulaire. Le chargement, l'erreur et le rôle manquant se voyaient à l'écran.
+  \item Chaque export devait coller au filtre annoncé. pandas recomptait les lignes, les clés et les écarts sans rouvrir l'écran. Une ligne fausse arrêtait la livraison. Les lectures SQL les plus utilisées ont gagné environ 30\,\%, chiffre posé après mesure sur les mêmes requêtes.
+  \item Comparaison en aveugle. L'origine de la conclusion n'était pas visible au premier temps. Le raisonnement se notait ensuite. L'ordre était verrouillé par le logiciel. Le score et les fichiers portaient le lot et la date. Docker et GitHub Actions permettaient à quelqu'un d'autre de rejouer le contrôle.
+  \item JWT, renouvellement de session, rôles, journal d'accès. La documentation disait ce que le score mesure, et ce qu'il ne permet pas de conclure. C'est le document que je laisserais à un secrétariat ou à un médecin après une mise en service.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software engineer (CDI) --- reproduire, puis corriger}{Paris}
+\begin{itemize}
+  \item Services C\#/.NET déjà appelés par d'autres équipes. Avant de modifier une méthode, je lisais l'appelant, le contrat et les traces du dernier échec : entrée reçue, sortie obtenue, endroit où les deux divergeaient.
+  \item Le correctif partait d'un cas reproduit. Cursor et Claude écrivaient le premier jet. Je relisais le diff, je lançais les tests, et je ne poussais que ce que je pouvais réexpliquer. Un changement plus large que le problème était ramené au périmètre. La note du cas restait avec le correctif.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- du besoin au module repris}{Vélizy}
+\begin{itemize}
+  \item Un retour d'usage devenait un contrat d'API, des cas de test, puis un module Java 17 / Spring Boot. TDD et JUnit, environ 85\,\% de couverture. Environ 35\,\% sur les chemins critiques, mesuré avant et après sur les mêmes scénarios.
+  \item Le module a été repris par l'équipe, avec de quoi le relire. Un gain non rejoué ne sortait pas du compte-rendu. En revue, on vérifiait qu'un correctif ne cassait pas un cas déjà couvert.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- essais sur le dispositif, avec les utilisateurs}{Montbonnot}
+\begin{itemize}
+  \item Logiciel de contrôle d'un fauteuil à assistance électrique. Les essais se faisaient avec les personnes qui s'en servent, pas seulement sur une série enregistrée. Capteurs de distance, boucle en C / FreeRTOS, analyse des essais en Python.
+  \item La latence a baissé d'environ 40\,\%, vérifiée sur le fauteuil. L'arrêt sur obstacle était rejoué à chaque version. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Le seuil, la fenêtre et la version du binaire étaient écrits avec le résultat. Le code est open source.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Arcane --- saisie d'une comparaison clinique}{2026}
+{Python, ordre verrouillé, CSV, notice}{Utilisé pour une évaluation}
+\begin{itemize}
+  \item Deux temps de notation. Le logiciel empêche d'inverser l'ordre, reprend la session, et écrit des CSV datés. On peut recompter les notes sans rouvrir l'écran.
+  \item La notice dit ce qu'on ouvre, ce qu'on ne modifie pas à la main, et comment relire les fichiers. C'est le document que je laisserais après avoir configuré un outil pour des gens qui ne l'ont pas écrit.
+\end{itemize}
+
+\cvrole{Questions sur un corpus}{Projet personnel}
+{Python, FastAPI, passages cités}{Prototype local}
+\begin{itemize}
+  \item Petit outil pour trancher une idée avant de la faire développer : un corpus, une recherche, une réponse qui cite le passage. Si le passage ne contient pas la réponse, l'outil le dit. Les prompts sont dans Git. Un changement n'est gardé que si le score sur un jeu fixe ne baisse pas.
+\end{itemize}
+
+\section{Formation}
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\small Algorithmique, bases de données, génie logiciel. Quatre ans de tutorat pour les concours d'ingénieurs, puis mathématiques à l'Université Grenoble Alpes : j'explique jusqu'à ce que l'autre personne puisse refaire.
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}
