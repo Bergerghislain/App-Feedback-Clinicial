@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1E4D78}
+\definecolor{ink}{HTML}{142033}
+\definecolor{muted}{HTML}{3D4C60}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\setlist[itemize]{leftmargin=1.15em,topsep=1pt,itemsep=1.2pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\Needspace{4\baselineskip}\vspace{4pt}\large\bfseries}
+  {}{0em}{\color{accent}\MakeUppercase}
+  [\color{accent}\titlerule\vspace{1.5pt}]
+
+\newcommand{\cvrole}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{2pt}%
+  {\bfseries\color{ink}#1}\hfill{\small\color{muted}#2}\par
+  {\itshape\small\color{muted}#3}\hfill{\itshape\small\color{muted}#4}\par
+  \vspace{1pt}%
+}
+\newcommand{\skill}[2]{\textbf{\color{accent}#1 :} #2\\[0pt]}
+
+\begin{document}
+\color{ink}
+
+\begin{center}
+  {\LARGE\bfseries GHISLAIN THEUBO}\\[2pt]
+  {\large\bfseries\color{accent} Ingénieur logiciel}\\[4pt]
+  {\small Paris $\cdot$ disponible immédiatement $\cdot$ +33~6~82~86~62~79 $\cdot$
+  \href{mailto:bergerghislaintheubo@gmail.com}{bergerghislaintheubo@gmail.com}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/berger-ghislain}{linkedin.com/in/berger-ghislain}
+  $\cdot$ Français natif $\cdot$ Anglais professionnel, TOEIC 950/990}
+\end{center}
+\vspace{-2pt}
+{\color{accent}\rule{\textwidth}{1.4pt}}
+
+\section{Profil}
+\small
+À Gustave Roussy, un export faux ne partait pas. Le contrôle était dans GitHub Actions et dans Docker, pour que quelqu'un d'autre le relance sans moi. Chez Dassault Systèmes, un correctif ne passait pas s'il cassait un test déjà écrit. Chez Shift Technology, Claude et Cursor proposaient le diff. Je le ramenais au problème, je lançais les tests, et je ne poussais que ce que je pouvais réexpliquer.
+Je n'ai pas tenu une plateforme de déploiement, ni des mises en production progressives. J'ai tenu le bout du chemin que je connais : le changement, le test qui bloque, le fichier qu'on peut relancer. Ensimag, 2025.
+
+\section{Compétences}
+\small
+\skill{Livraison}{Git, GitHub Actions, Docker. Un contrôle que une autre personne relance. Revue avant le merge.}
+\skill{Tests}{TDD, JUnit, environ 85\,\% de couverture sur un module Java repris par l'équipe. Un cas déjà couvert ne doit pas casser.}
+\skill{Services}{Python, FastAPI, API REST, PostgreSQL. Java 17, Spring Boot. C\#/.NET. React, TypeScript.}
+\skill{Écriture assistée}{Claude et Cursor pour le premier jet et des tests. Le diff est relu. Un changement plus large que le problème est ramené au périmètre.}
+\skill{Mesure}{avant / après sur les mêmes requêtes ou les mêmes scénarios. Environ 30\,\% sur des lectures SQL. Environ 35\,\% sur des chemins critiques. Un gain non rejoué n'est pas annoncé.}
+
+\section{Expérience}
+
+\cvrole{Gustave Roussy et CentraleSupélec --- MICS / Oncostat}{Janvier 2026 -- septembre 2026}
+{Ingénieur logiciel (CDD) --- le contrôle qui bloque la livraison}{Villejuif / Saclay}
+\begin{itemize}
+  \item Application utilisée par des cliniciens. Écrans React / TypeScript, services Python / FastAPI, PostgreSQL. Liste, détail, formulaire. Le chargement, l'erreur et le rôle manquant se voyaient à l'écran.
+  \item Chaque export devait coller au filtre annoncé. pandas recomptait les lignes, les clés et les écarts. Une ligne fausse arrêtait la livraison. Les lectures SQL les plus utilisées ont gagné environ 30\,\%, mesurées sur les mêmes requêtes, avant d'être annoncées.
+  \item Le contrôle n'était pas un geste que je refaisais à la main. Docker et GitHub Actions le relançaient. La commande et le cas qui échoue étaient dans Git, pour que le prochain lecteur retrouve l'écart sans m'appeler.
+  \item JWT, rôles, journal d'accès. La documentation disait ce que le score mesure et ce qu'il ne permet pas de conclure. Comparaison en aveugle, ordre verrouillé, CSV datés.
+\end{itemize}
+
+\cvrole{Shift Technology}{Septembre 2026 -- novembre 2026}
+{Software engineer (CDI) --- diff relu, périmètre tenu}{Paris}
+\begin{itemize}
+  \item Services C\#/.NET déjà appelés par d'autres équipes. Avant de modifier une méthode, je lisais l'appelant, le contrat et les traces : entrée reçue, sortie obtenue, endroit où les deux divergeaient.
+  \item Claude et Cursor écrivaient le premier jet, y compris des tests. Je relisais le diff ligne à ligne. Un assistant qui élargissait le correctif au-delà du bug était ramené au cas reproduit. La note du cas restait avec le changement, pour la personne qui lirait le fichier ensuite.
+  \item La revue portait sur la non-régression du service existant. Je ne poussais pas un diff que je ne pouvais pas réexpliquer. Le temps gagné était sur le premier jet. La vérification, elle, ne raccourcissait pas.
+\end{itemize}
+
+\cvrole{Dassault Systèmes --- 3DEXPERIENCE / 3DSwym}{Mars 2025 -- septembre 2025}
+{Ingénieur logiciel stagiaire --- tests avant le comportement}{Vélizy}
+\begin{itemize}
+  \item Module Java 17 / Spring Boot repris puis livré à l'équipe : modèle, persistance, API REST. Un retour d'usage devenait un contrat, des cas de test, puis du code.
+  \item TDD et JUnit, environ 85\,\% de couverture. Les tests précédaient le comportement. En revue, on vérifiait qu'un correctif ne cassait pas un cas déjà couvert. Le module est parti avec de quoi le relire.
+  \item Environ 35\,\% sur les chemins critiques, mesuré avant et après sur les mêmes scénarios. Un gain non rejoué ne sortait pas du compte-rendu. Livraison en petits morceaux, avec une correction quand le comportement réel s'écartait de ce qui avait été annoncé.
+\end{itemize}
+
+\cvrole{Inria Grenoble --- Froll'N'Roll, Humanlab}{Mai 2024 -- août 2024}
+{Stagiaire --- une mesure qui ne suffit pas}{Montbonnot}
+\begin{itemize}
+  \item Boucle de commande en C / FreeRTOS sur un fauteuil, analyse des essais en Python, avec les personnes qui s'en servent. Latence environ 40\,\% plus basse, vérifiée sur le fauteuil. Un changement qui améliorait la latence et dégradait l'arrêt réel a été retiré. Le seuil, la fenêtre et la version du binaire étaient écrits avec le résultat.
+\end{itemize}
+
+\section{Projets}
+
+\cvrole{Questions sur un corpus}{Projet personnel}
+{Python, FastAPI, jeu de questions fixe}{Prototype local}
+\begin{itemize}
+  \item Outil local. Un corpus, une recherche, une réponse qui cite le passage. Si le passage ne contient pas la réponse, l'outil le dit. Les prompts sont dans Git.
+  \item Un changement de prompt n'est gardé que si le score sur un jeu fixe ne baisse pas. C'est le même réflexe que sur un diff : la suggestion reste à condition que le cas déjà connu passe encore. Ce n'est pas une chaîne de livraison, et ce n'est pas un produit en ligne.
+\end{itemize}
+
+\cvrole{Compilateur Java DECA}{Projet d'école, Ensimag}
+{Java, tests, JaCoCo}{Grenoble}
+\begin{itemize}
+  \item Compilateur écrit en équipe. Les jeux de tests couvraient les cas limites, pas seulement le chemin qui marche. Couverture JaCoCo environ 96\,\%. Un test qui passait sur un exemple trop simple était réécrit.
+\end{itemize}
+
+\section{Formation}
+\cvrole{Grenoble INP -- Ensimag}{2023 -- 2025}
+{Diplôme d'ingénieur --- informatique et mathématiques appliquées}{Grenoble}
+\small Algorithmique, génie logiciel, bases de données. Travaux rendus sous Git.
+
+\cvrole{École nationale supérieure polytechnique de Yaoundé}{2019 -- 2023}
+{Diplôme d'ingénieur --- génie informatique, top 12\,\% de la promotion}{Yaoundé}
+
+\small
+\textbf{Français} natif $\cdot$ \textbf{Anglais} professionnel, TOEIC 950/990 $\cdot$ \textbf{Espagnol} intermédiaire.
+
+\end{document}
